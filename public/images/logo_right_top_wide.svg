@@ -1,0 +1,9 @@
+<svg width="204" height="40" viewBox="0 0 204 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.75" y="0.75" width="202.5" height="38.5" rx="19.25" fill="#0F2740" stroke="#149CA7" stroke-opacity="0.45" stroke-width="1.5" />
+  <g transform="translate(7, 4) scale(0.32)">
+    <circle cx="50" cy="50" r="42" stroke="#149CA7" stroke-width="6.2" />
+    <circle cx="36.2" cy="41.4" r="25.7" stroke="#149CA7" stroke-width="6.2" />
+    <circle cx="44.8" cy="47.4" r="15.2" stroke="#149CA7" stroke-width="6.2" />
+  </g>
+  <text x="45" y="25.5" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.3" fill="#FFFFFF">zentron<tspan fill="#28C2CF">.labs</tspan></text>
+</svg>

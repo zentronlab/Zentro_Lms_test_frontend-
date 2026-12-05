@@ -1,0 +1,30 @@
+/* =============================================================================
+ * FILE    : src/assets/css/app.css
+ * PURPOSE : Small additions for the React components. The look itself stays in
+ *           style.css (copied unchanged from the monolith except the font path).
+ * ========================================================================== */
+
+/* sticky table headers (replaces jquery.stickytableheaders): long reports scroll inside
+   their box and the header row stays visible */
+.liri-sticky-wrap { max-height: calc(100vh - 190px); }
+.liri-sticky-wrap > table.liri-sticky > thead:first-child > tr > td,
+.liri-sticky-wrap > table.liri-sticky > thead:first-child > tr > th { position: sticky; top: 0; z-index: 2; }
+@media print { .liri-sticky-wrap { max-height: none; overflow: visible !important; } }
+
+/* SelectPicker: keyboard-highlighted row + full-width list */
+.bootstrap-select .dropdown-menu .dropdown-item { cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bootstrap-select { position: relative; }
+.input-group > .bootstrap-select > .dropdown-toggle { width: 100%; }
+.bootstrap-select > .dropdown-toggle { width: 100%; text-align: left; }
+
+/* AjaxSelect inside an input group behaves like the input it replaced */
+.input-group > .position-relative > .liri-ajax-text { width: 100%; }
+
+/* clickable things that are <a> without href */
+a.pointer, .pointer { cursor: pointer; }
+
+/* the React modal is mounted already open (no Bootstrap JS fade-in) */
+.modal.show { overflow-x: hidden; overflow-y: auto; }
+
+/* print: never show modals / pop-ups */
+@media print { .modal, .modal-backdrop, .app-dock, .app-dock-pop { display: none !important; } }

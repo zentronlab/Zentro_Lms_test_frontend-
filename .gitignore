@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# builds
+dist/
+
+# secrets / environment (commit only .env.example)
+.env
+.env.*
+!.env.example
+
+# logs, editors & OS files
+npm-debug.log*
+yarn-error.log*
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

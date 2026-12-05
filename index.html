@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- =============================================================================
+  FILE    : frontend/index.html  - the only HTML file of the app (Vite entry).
+            Everything inside #root is rendered by React (src/main.jsx).
+            Title / favicon / theme-colour come from .env (VITE_*), see src/config/appConfig.js.
+============================================================================== -->
+<html lang="en" data-bs-theme="%VITE_THEME_DEFAULT%" data-app-density="%VITE_DENSITY_DEFAULT%" data-app-accent="%VITE_ACCENT_DEFAULT%">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="%VITE_THEME_COLOR%">
+  <title>%VITE_APP_NAME%</title>
+  <link rel="shortcut icon" href="%VITE_APP_FAVICON%" />
+  <!-- Look before CSS paints (prevents a white flash on dark theme): this browser's last
+       choice; the logged-in user's saved choice is applied by ThemeContext after /auth/me. -->
+  <script>
+    (function(){ try {
+      var h = document.documentElement;
+      var t = localStorage.getItem('liri_theme'); if (t === 'dark' || t === 'light') h.setAttribute('data-bs-theme', t);
+      var a = localStorage.getItem('liri_accent'); if (a) h.setAttribute('data-app-accent', a);
+      var d = localStorage.getItem('liri_density'); if (d === 'comfortable' || d === 'compact') h.setAttribute('data-app-density', d);
+    } catch(e) {} })();
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
