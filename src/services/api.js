@@ -9,6 +9,7 @@
  * ========================================================================== */
 import axios from "axios";
 import { appConfig } from "../config/appConfig.js";
+import { authTokenClear, authTokenGet } from "../utils/storage.js";
 
 export const SESSION_EXPIRED_EVENT = "liri:session-expired";
 export const NOTIFICATIONS_REFRESH_EVENT = "liri:notifications-refresh";
@@ -34,6 +35,15 @@ api.defaults.paramsSerializer = {
 
 const SILENT_401 = ["/auth/login", "/auth/me", "/auth/logout", "/auth/otp/request", "/auth/otp/verify", "/auth/forgot-password", "/auth/reset-password"];
 
+api.interceptors.request.use((config) => {
+  const token = authTokenGet();
+  if (token && !config.headers?.Authorization) {
+    config.headers = config.headers || {};
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
 api.interceptors.response.use(
   (res) => {
     const method = (res.config?.method || "").toLowerCase();
@@ -47,6 +57,7 @@ api.interceptors.response.use(
     const status = error.response?.status;
     const url = error.config?.url || "";
     if (status === 401 && !SILENT_401.some((p) => url.endsWith(p))) {
+      authTokenClear();
       window.dispatchEvent(new CustomEvent(SESSION_EXPIRED_EVENT, {
         detail: { message: error.response?.data?.message || "Your session has expired. Please login again." },
       }));

@@ -11,6 +11,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { authService } from "../services/authService.js";
 import { SESSION_EXPIRED_EVENT } from "../services/api.js";
+import { authTokenClear, authTokenSet } from "../utils/storage.js";
 import { hasPermission } from "../utils/permissions.js";
 import { useTheme } from "./ThemeContext.jsx";
 
@@ -23,8 +24,10 @@ export function AuthProvider({ children }) {
   const [notice, setNotice] = useState("");             // message for the login page
 
   const signIn = useCallback((u) => {
-    setUser(u);
-    theme.applyUserPref(u?.pref);
+    if (!u) { setUser(null); return; }
+    const { token: _t, ...clean } = u;
+    setUser(clean);
+    theme.applyUserPref(clean?.pref);
   }, [theme]);
 
   useEffect(() => {
@@ -39,6 +42,7 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     const onExpired = (e) => {
+      authTokenClear();
       theme.stopSaving();
       setUser((cur) => { if (cur) setNotice(e.detail?.message || "Your session has expired. Please login again."); return null; });
     };
@@ -48,6 +52,7 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async (username, password, keep) => {
     const r = await authService.login({ username, password, keep: keep ? 1 : 0 });
+    authTokenSet(r.data?.token, keep);
     setNotice("");
     signIn(r.data);
     return r;
@@ -55,6 +60,7 @@ export function AuthProvider({ children }) {
 
   const loginWithOtp = useCallback(async (challengeToken, otp, keep) => {
     const r = await authService.verifyOtp({ challengeToken, otp, keep: keep ? 1 : 0 });
+    authTokenSet(r.data?.token, keep);
     setNotice("");
     signIn(r.data);
     return r;
@@ -62,6 +68,7 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(async () => {
     try { await authService.logout(); } catch { /* cookie cleared server side or already gone */ }
+    authTokenClear();
     theme.stopSaving();
     setNotice("");
     setUser(null);
