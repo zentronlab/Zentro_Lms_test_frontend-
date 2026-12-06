@@ -3,6 +3,8 @@
  * PURPOSE : Full-page layout of the login screen (login.html): form column +
  *           image panel with hero text (hidden below 992px).
  * ========================================================================== */
+
+// ;;
 import { appConfig } from "../config/appConfig.js";
 import { useTheme } from "../context/ThemeContext.jsx";
 
