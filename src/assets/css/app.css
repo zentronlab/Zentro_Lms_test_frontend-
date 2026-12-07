@@ -81,3 +81,51 @@ a.pointer, .pointer { cursor: pointer; }
   .content-wrapper .kpi-value { font-size:1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .content-wrapper .kpi-tile { transition:none; } .content-wrapper .kpi-tile:hover { transform:none; } }
+
+
+/* Mobile More menu: compact module grid, clear header and a bounded bottom sheet. */
+@media (max-width: 1199.98px) {
+  .app-dock-pop.app-dock-pop-wide {
+    width: min(560px, calc(100vw - 20px));
+    border-radius: 20px;
+    overflow: hidden;
+    max-height: min(68dvh, calc(100dvh - 170px));
+  }
+  .app-dock-pop-wide .app-dock-pop-inner {
+    max-height: min(68dvh, calc(100dvh - 170px));
+    padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .app-dock-more-head {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding: 7px 5px 12px; margin-bottom:5px; border-bottom:1px solid var(--app-border);
+  }
+  .app-dock-more-head strong { display:block; color:var(--app-text); font-size:1rem; font-weight:750; }
+  .app-dock-more-head small { display:block; margin-top:2px; color:var(--app-text-muted); font-size:.72rem; }
+  .app-dock-more-head button {
+    width:36px; height:36px; flex:0 0 36px; border:0; border-radius:11px;
+    background:var(--app-surface-2); color:var(--app-text-muted);
+  }
+  .app-dock-more-section { padding:2px 0 7px; }
+  .app-dock-more-section + .app-dock-more-section { border-top:1px solid var(--app-border); }
+  .app-dock-pop-wide .app-dock-pop-title { padding:.55rem .35rem .35rem; font-size:.68rem; }
+  .app-dock-more-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+  .app-dock-pop-wide .app-dock-pop-item {
+    min-width:0; min-height:42px; padding:.55rem .65rem;
+    border:1px solid var(--app-border); border-radius:11px;
+    background:var(--app-surface-2); font-size:.82rem; line-height:1.25;
+  }
+  .app-dock-pop-wide .app-dock-pop-item.active {
+    border-color:var(--app-primary); background:var(--app-primary-soft);
+  }
+  .app-dock-pop-wide .app-swatches { padding:.25rem .35rem .55rem; }
+  .app-dock-pop-wide .app-dock-pop-grid { gap:6px; }
+  .app-dock-pop-wide .app-dock-pop-tile { min-height:58px; border:1px solid var(--app-border); background:var(--app-surface-2); }
+}
+@media (max-width: 380px) {
+  .app-dock-pop-wide .app-dock-pop-inner { padding-left:9px; padding-right:9px; }
+  .app-dock-more-grid { gap:4px; }
+  .app-dock-pop-wide .app-dock-pop-item { padding:.5rem .55rem; font-size:.78rem; }
+}
