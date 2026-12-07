@@ -1,11 +1,7 @@
 /* =============================================================================
  * FILE    : src/components/layout/BottomDock.jsx
- * PURPOSE : Floating bottom dock for tablets / phones (below 1200px; style.css §21
- *           shows it and hides the left menu). Built from the same (permission
- *           filtered) menu: groups with dock:true (max 4) + "More" (other groups,
- *           accent colours, theme, density, logout).
- *   Tap: 1 page -> opens it; 2+ pages -> pop-up list above the dock; tap again,
- *   outside, Escape or growing past the breakpoint closes it.
+ * PURPOSE : Floating bottom dock for tablets / phones. Uses the permission-
+ *           filtered role menu. More opens a scrollable accordion navigator.
  * ========================================================================== */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -19,6 +15,7 @@ export default function BottomDock({ menu, current, onLogout }) {
   const navigate = useNavigate();
   const theme = useTheme();
   const [openFor, setOpenFor] = useState(null);
+  const [expandedMoreGroup, setExpandedMoreGroup] = useState(null);
   const [pos, setPos] = useState({ left: 8, bottom: 90, arrow: 0 });
   const dockRef = useRef(null);
   const popRef = useRef(null);
@@ -39,15 +36,20 @@ export default function BottomDock({ menu, current, onLogout }) {
     return () => { document.removeEventListener("click", onDown); document.removeEventListener("keydown", onKey); window.removeEventListener("resize", onResize); };
   }, [openFor]);
 
-  /* centre the pop-up above the tapped button, kept inside the screen */
   useLayoutEffect(() => {
     if (!openFor || !popRef.current) return;
-    const b = btnRefs.current[openFor].getBoundingClientRect();
+    const button = btnRefs.current[openFor];
+    if (!button || !dockRef.current) return;
+    const b = button.getBoundingClientRect();
     const d = dockRef.current.getBoundingClientRect();
     const w = popRef.current.offsetWidth, vw = document.documentElement.clientWidth;
     const left = Math.min(Math.max(8, b.left + b.width / 2 - w / 2), vw - w - 8);
     setPos({ left, bottom: window.innerHeight - d.top + 10, arrow: b.left + b.width / 2 - left });
   }, [openFor]);
+
+  useEffect(() => {
+    if (openFor === "more") setExpandedMoreGroup(current?.mainId == null ? null : String(current.mainId));
+  }, [openFor, current?.mainId]);
 
   const go = (path) => { close(); navigate(path); };
   const isOn = (g, it) => String(current?.mainId) === String(g.id) && String(current?.subId) === String(it.id);
@@ -83,7 +85,7 @@ export default function BottomDock({ menu, current, onLogout }) {
           <div className="app-dock-pop-inner">
             {openFor === "more" && (
               <div className="app-dock-more-head">
-                <div><strong>Explore menu</strong><small>Quick access to all modules</small></div>
+                <div><strong>Explore menu</strong><small>Tap a section to view its pages</small></div>
                 <button type="button" aria-label="Close menu" onClick={close}><i className="fas fa-xmark" /></button>
               </div>
             )}
@@ -99,18 +101,28 @@ export default function BottomDock({ menu, current, onLogout }) {
             )}
             {openFor === "more" && (
               <>
-                {more.map((g) => (
-                  <section className="app-dock-more-section" key={g.id}>
-                    <div className="app-dock-pop-title"><i className={`${g.icon} me-2`} />{g.title}</div>
-                    <div className="app-dock-more-grid">
-                      {g.items.map((it) => (
-                        <a key={it.id} className={`app-dock-pop-item${isOn(g, it) ? " active" : ""}`} role="menuitem" onClick={() => go(it.path)}>
-                          <span>{it.title}</span>{isOn(g, it) && <i className="fas fa-check" />}
-                        </a>
-                      ))}
-                    </div>
-                  </section>
-                ))}
+                {more.map((g) => {
+                  const expanded = expandedMoreGroup === String(g.id);
+                  const containsCurrent = String(current?.mainId) === String(g.id);
+                  return (
+                    <section className={`app-dock-more-section${expanded ? " expanded" : ""}`} key={g.id}>
+                      <button type="button" className={`app-dock-more-trigger${containsCurrent ? " active" : ""}`}
+                        aria-expanded={expanded} onClick={() => setExpandedMoreGroup((id) => id === String(g.id) ? null : String(g.id))}>
+                        <span className="app-dock-more-trigger-label"><i className={g.icon} /><strong>{g.title}</strong></span>
+                        <i className={`fas fa-chevron-down app-dock-more-chevron${expanded ? " rotated" : ""}`} />
+                      </button>
+                      {expanded && (
+                        <div className="app-dock-more-grid">
+                          {g.items.map((it) => (
+                            <a key={it.id} className={`app-dock-pop-item${isOn(g, it) ? " active" : ""}`} role="menuitem" onClick={() => go(it.path)}>
+                              <span>{it.title}</span>{isOn(g, it) && <i className="fas fa-check" />}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </section>
+                  );
+                })}
                 <div className="app-dock-pop-title">Accent colour</div>
                 <AccentSwatches />
                 <div className="app-dock-pop-title">Display</div>

@@ -292,3 +292,29 @@ a.pointer, .pointer { cursor: pointer; }
   .content-wrapper:has(.app-page-head) table.ui-table.ui-boxed tbody td[data-label="Remarks"] {grid-column:1/-1}
   .content-wrapper:has(.app-page-head) table.ui-table.ui-boxed .ui-att {flex-wrap:wrap}
 }
+
+
+/* More menu: scrollable, tap-to-expand module accordion for mobile navigation. */
+@media (max-width: 1199.98px) {
+  .app-dock-pop-wide .app-dock-more-section { padding: 5px 0; }
+  .app-dock-pop-wide .app-dock-more-trigger {
+    width:100%; min-height:48px; display:flex; align-items:center; justify-content:space-between;
+    gap:12px; padding:10px 12px; border:1px solid var(--app-border);
+    border-radius:12px; background:var(--app-surface-2); color:var(--app-text);
+    text-align:left; cursor:pointer; transition:background .16s ease,border-color .16s ease;
+  }
+  .app-dock-pop-wide .app-dock-more-trigger.active,
+  .app-dock-pop-wide .app-dock-more-trigger[aria-expanded="true"] {
+    border-color:var(--app-primary); background:var(--app-primary-soft);
+  }
+  .app-dock-more-trigger-label { display:flex; align-items:center; gap:11px; min-width:0; }
+  .app-dock-more-trigger-label > i { width:22px; text-align:center; color:var(--app-primary); }
+  .app-dock-more-trigger-label strong { font-size:.88rem; font-weight:650; }
+  .app-dock-more-chevron { color:var(--app-text-muted); transition:transform .18s ease; }
+  .app-dock-more-chevron.rotated { transform:rotate(180deg); }
+  .app-dock-pop-wide .app-dock-more-grid { padding:7px 2px 2px 10px; animation:moreMenuReveal .18s ease-out; }
+  @keyframes moreMenuReveal { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:translateY(0); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-dock-more-chevron, .app-dock-pop-wide .app-dock-more-grid { transition:none; animation:none; }
+}
