@@ -41,7 +41,7 @@ export function KpiTile({ icon, label, value, sub, cls = "", col = "col-6 col-xl
   const navigate = useNavigate();
   return (
     <div className={col}>
-      <div className={`kpi-tile ${cls} ${to ? "pointer" : ""}`} onClick={to ? () => navigate(to) : undefined}>
+      <div className={`kpi-tile ${cls} ${to ? "pointer" : ""}`} onClick={to ? () => navigate(to) : undefined} role={to ? "link" : undefined} tabIndex={to ? 0 : undefined} onKeyDown={to ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(to); } } : undefined}>
         <div className="kpi-icon"><i className={`fas ${icon}`} /></div>
         <div className="min-w-0">
           <div className="kpi-label">{label}</div>
