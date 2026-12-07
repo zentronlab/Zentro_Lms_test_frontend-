@@ -108,9 +108,9 @@ function Roster({ classId }) {
                 const m = marks[s.student_id] || { status: "", remarks: "" };
                 return (
                   <tr key={s.student_id}>
-                    <td className="text-center"><span className="ui-slno">{i + 1}</span></td>
-                    <td><TitleCell avatar name={s.name} title={canViewProfile(user, "student", s.student_id) ? <Link to={`/profile/${s.student_id}`} className="text-decoration-none">{s.name}</Link> : s.name} sub={s.email} /></td>
-                    <td className="text-center text-nowrap">
+                    <td className="text-center" data-label="#"><span className="ui-slno">{i + 1}</span></td>
+                    <td data-label="Student"><TitleCell avatar name={s.name} title={canViewProfile(user, "student", s.student_id) ? <Link to={`/profile/${s.student_id}`} className="text-decoration-none">{s.name}</Link> : s.name} sub={s.email} /></td>
+                    <td className="text-center text-nowrap" data-label="Attendance">
                       <div className="ui-att" role="group">
                         {STATUSES.map((st) => (
                           <button key={st} type="button" className={`ui-att-${st.toLowerCase()}${m.status === st ? " on" : ""}`} title={st}
@@ -118,7 +118,7 @@ function Roster({ classId }) {
                         ))}
                       </div>
                     </td>
-                    <td><input className="form-control form-control-sm" maxLength={256} value={m.remarks} onChange={(e) => setOne(s.student_id, { remarks: e.target.value })} /></td>
+                    <td data-label="Remarks"><input className="form-control form-control-sm" maxLength={256} value={m.remarks} onChange={(e) => setOne(s.student_id, { remarks: e.target.value })} /></td>
                   </tr>
                 );
               })}
