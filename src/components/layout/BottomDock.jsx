@@ -81,6 +81,12 @@ export default function BottomDock({ menu, current, onLogout }) {
         style={{ left: pos.left, bottom: pos.bottom, "--arrow-x": `${pos.arrow}px` }}>
         {openFor && (
           <div className="app-dock-pop-inner">
+            {openFor === "more" && (
+              <div className="app-dock-more-head">
+                <div><strong>Explore menu</strong><small>Quick access to all modules</small></div>
+                <button type="button" aria-label="Close menu" onClick={close}><i className="fas fa-xmark" /></button>
+              </div>
+            )}
             {group && (
               <>
                 <div className="app-dock-pop-title">{group.title}</div>
@@ -94,14 +100,16 @@ export default function BottomDock({ menu, current, onLogout }) {
             {openFor === "more" && (
               <>
                 {more.map((g) => (
-                  <div key={g.id}>
+                  <section className="app-dock-more-section" key={g.id}>
                     <div className="app-dock-pop-title"><i className={`${g.icon} me-2`} />{g.title}</div>
-                    {g.items.map((it) => (
-                      <a key={it.id} className={`app-dock-pop-item${isOn(g, it) ? " active" : ""}`} onClick={() => go(it.path)}>
-                        <span>{it.title}</span>{isOn(g, it) && <i className="fas fa-check" />}
-                      </a>
-                    ))}
-                  </div>
+                    <div className="app-dock-more-grid">
+                      {g.items.map((it) => (
+                        <a key={it.id} className={`app-dock-pop-item${isOn(g, it) ? " active" : ""}`} role="menuitem" onClick={() => go(it.path)}>
+                          <span>{it.title}</span>{isOn(g, it) && <i className="fas fa-check" />}
+                        </a>
+                      ))}
+                    </div>
+                  </section>
                 ))}
                 <div className="app-dock-pop-title">Accent colour</div>
                 <AccentSwatches />
