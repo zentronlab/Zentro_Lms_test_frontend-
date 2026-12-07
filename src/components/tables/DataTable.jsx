@@ -223,7 +223,7 @@ export default function DataTable({
             {pinnedRows.map((r, pi) => (
               <tr key={`pin-${pi}`} className={rowClass ? rowClass(r) : undefined}>
                 {ordered.map(({ c, ci }) => (
-                  <td key={ci} className={`${tdCls(c, r)}${printCls(c)}${hiddenCls(ci)}`}>
+                  <td key={ci} className={`${tdCls(c, r)}${printCls(c)}${hiddenCls(ci)}`} data-label={c.label || ""}>
                     {c.slno ? "" : c.render ? c.render(r, -1) : r[c.key]}
                   </td>
                 ))}
@@ -232,7 +232,7 @@ export default function DataTable({
             {view.map(({ r, i }, pos) => (
               <tr key={rowKey(r, i)} className={rowClass ? rowClass(r) : undefined}>
                 {ordered.map(({ c, ci }) => (
-                  <td key={ci} className={`${tdCls(c, r)}${printCls(c)}${hiddenCls(ci)}`}>
+                  <td key={ci} className={`${tdCls(c, r)}${printCls(c)}${hiddenCls(ci)}`} data-label={c.label || ""}>
                     {c.slno ? <span className="ui-slno">{offset + pos + 1}</span> : c.render ? c.render(r, i) : r[c.key]}
                   </td>
                 ))}
