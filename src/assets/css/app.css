@@ -129,3 +129,166 @@ a.pointer, .pointer { cursor: pointer; }
   .app-dock-more-grid { gap:4px; }
   .app-dock-pop-wide .app-dock-pop-item { padding:.5rem .55rem; font-size:.78rem; }
 }
+
+/* LMS management and learner screens: refined purple-blue learning UI. */
+.content-wrapper:has(.app-page-head) { background:#f7f7ff; }
+.content-wrapper:has(.app-page-head) .app-page-head {
+  border:0; border-radius:22px; padding:17px 19px;
+  background:linear-gradient(112deg,#edf0ff 0%,#f4efff 58%,#eefaff 100%);
+}
+.content-wrapper:has(.app-page-head) .ui-page-icon {
+  background:linear-gradient(145deg,#5935ee,#315cf6);
+  box-shadow:0 7px 18px rgba(86,65,226,.2);
+}
+.content-wrapper:has(.app-page-head) .ui-stats {
+  grid-template-columns:repeat(4,minmax(0,1fr)); gap:11px; margin:0 0 13px;
+}
+.content-wrapper:has(.app-page-head) .ui-stat {
+  min-height:88px; padding:13px; border:1px solid #ecebfa; border-radius:17px;
+  background:#fff; box-shadow:0 5px 18px rgba(42,43,94,.045);
+}
+.content-wrapper:has(.app-page-head) .ui-stat:nth-child(4n+1) .ui-icon-tile {color:#285fe8;background:#e8f0ff}
+.content-wrapper:has(.app-page-head) .ui-stat:nth-child(4n+2) .ui-icon-tile {color:#079d78;background:#e2faf1}
+.content-wrapper:has(.app-page-head) .ui-stat:nth-child(4n+3) .ui-icon-tile {color:#7547e9;background:#f0eaff}
+.content-wrapper:has(.app-page-head) .ui-stat:nth-child(4n) .ui-icon-tile {color:#e87921;background:#fff0e3}
+.content-wrapper:has(.app-page-head) .ui-stat-value {font-size:1.32rem;font-weight:800;color:#191b45}
+.content-wrapper:has(.app-page-head) .ui-stat-label {color:#696b88;font-size:.74rem}
+.content-wrapper:has(.app-page-head) .lbs5_search_form_outer.ui-toolbar {
+  border:1px solid #ecebfa!important;border-radius:19px!important;background:#fff;
+  padding:15px!important;box-shadow:0 5px 18px rgba(42,43,94,.04)!important;
+}
+.content-wrapper:has(.app-page-head) .ui-filter .form-control,
+.content-wrapper:has(.app-page-head) .ui-filter .form-select,
+.content-wrapper:has(.app-page-head) .ui-filter .bootstrap-select>.dropdown-toggle {
+  min-height:43px;border-radius:12px!important;background:#fbfbff;border-color:#e8e7f5;
+}
+.content-wrapper:has(.app-page-head) .ui-search-actions {margin-top:7px}
+.content-wrapper:has(.app-page-head) .ui-add-btn {
+  min-height:43px;padding:0 18px;border:0;border-radius:13px;
+  background:linear-gradient(100deg,#6135ed,#3e55f5);box-shadow:0 6px 14px rgba(84,63,226,.17);
+}
+.content-wrapper:has(.app-page-head) .ui-tool-btn {min-height:39px;border-radius:11px}
+.content-wrapper:has(.app-page-head) .ui-table-card,
+.content-wrapper:has(.app-page-head) .app-result-wrap.ui-result-wrap {
+  border:1px solid #ecebfa;border-radius:19px;background:#fff;
+  box-shadow:0 6px 20px rgba(42,43,94,.045);overflow:hidden;
+}
+.content-wrapper:has(.app-page-head) .ui-table-head {padding:15px 17px 11px}
+.content-wrapper:has(.app-page-head) .ui-table-title {color:#191b45;font-weight:800!important}
+.content-wrapper:has(.app-page-head) .ui-table thead .ui-thead {background:#f5f5ff}
+.content-wrapper:has(.app-page-head) .ui-table thead .ui-thead td {
+  color:#686b8b;font-size:.68rem;letter-spacing:.05em;font-weight:750;
+}
+.content-wrapper:has(.app-page-head) .ui-table tbody tr {border-color:#efeff8}
+.content-wrapper:has(.app-page-head) .ui-table tbody td {padding:12px 10px}
+.content-wrapper:has(.app-page-head) .ui-table-foot {padding:11px 15px;background:#fff}
+
+@media(max-width:767.98px) {
+  .content-wrapper:has(.app-page-head) {padding:12px 11px 100px;background:#f7f7ff}
+  .content-wrapper:has(.app-page-head) .app-page-head {
+    padding:17px 15px;margin:0 0 14px;border-radius:21px;
+    background:linear-gradient(120deg,#e9edff,#f0eaff 60%,#eafaff);
+  }
+  .content-wrapper:has(.app-page-head) .app-page-head .ui-page-sub {font-size:.79rem}
+  .content-wrapper:has(.app-page-head) .ui-stats {
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:11px;
+  }
+  .content-wrapper:has(.app-page-head) .ui-stat {
+    min-height:90px;padding:11px 9px;gap:8px;border-radius:16px;
+  }
+  .content-wrapper:has(.app-page-head) .ui-stat .ui-icon-tile {width:37px;height:37px;flex-basis:37px;border-radius:12px}
+  .content-wrapper:has(.app-page-head) .ui-stat-value {font-size:1.25rem}
+  .content-wrapper:has(.app-page-head) .ui-stat-label {font-size:.68rem;line-height:1.25}
+  .content-wrapper:has(.app-page-head) .lbs5_search_form_outer.ui-toolbar {
+    padding:13px!important;margin-bottom:11px;border-radius:18px!important;
+  }
+  .content-wrapper:has(.app-page-head) .ui-filter {margin-bottom:4px}
+  .content-wrapper:has(.app-page-head) .ui-search-actions {gap:8px;align-items:center}
+  .content-wrapper:has(.app-page-head) .ui-search-actions-left {gap:5px}
+  .content-wrapper:has(.app-page-head) .ui-add-btn {min-height:45px;padding:0 16px}
+  .content-wrapper:has(.app-page-head) .ui-table-card,
+  .content-wrapper:has(.app-page-head) .app-result-wrap.ui-result-wrap {border-radius:18px}
+  .content-wrapper:has(.app-page-head) .ui-table-head {padding:13px 13px 9px}
+  .content-wrapper:has(.app-page-head) .ui-table-title {font-size:.96rem!important}
+  .content-wrapper:has(.app-page-head) .ui-table-card>.table-responsive {overflow:visible!important;max-height:none!important}
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table {
+    display:block;width:100%;min-width:0!important;border:0;
+  }
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table>thead {display:none}
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table>tbody {
+    display:grid;gap:9px;padding:0 9px 9px;
+  }
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table>tbody>tr:not(.ui-empty-row) {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;
+    padding:10px 11px;border:1px solid #ecebfa!important;border-radius:15px;
+    background:#fff;box-shadow:0 3px 12px rgba(42,43,94,.035);
+  }
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table>tbody>tr>td {
+    display:flex;align-items:center;justify-content:flex-start;gap:6px;
+    min-width:0;padding:7px 1px!important;border:0!important;white-space:normal;
+    text-align:left!important;font-size:.76rem;overflow-wrap:anywhere;
+  }
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table>tbody>tr>td:before {
+    content:attr(data-label);flex:0 0 auto;color:#8586a1;font-size:.62rem;
+    font-weight:750;text-transform:uppercase;letter-spacing:.03em;
+  }
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table>tbody>tr>td[data-label="#"] {display:none}
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table>tbody>tr>td[data-label="Course"],
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table>tbody>tr>td[data-label="Batch"],
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table>tbody>tr>td[data-label="Class"],
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table>tbody>tr>td[data-label="Student"] {grid-column:1/-1}
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table>tbody>tr>td[data-label="Action"] {
+    grid-column:1/-1;justify-content:flex-end;border-top:1px solid #f0eff8!important;margin-top:5px;
+  }
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table>tbody>tr>td[data-label="Action"]:before {margin-right:auto}
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table .ui-title-cell {min-width:0}
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table .ui-title-cell-main {font-size:.81rem}
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table .ui-title-cell-sub {font-size:.67rem}
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table .ui-actions {flex-wrap:wrap}
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table>tbody>.ui-empty-row {display:block}
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table>tbody>.ui-empty-row td {display:block}
+  .content-wrapper:has(.app-page-head) .ui-table-foot {padding:10px 13px;gap:7px}
+  .content-wrapper:has(.app-page-head) .ui-table-range {font-size:.71rem}
+}
+@media(max-width:380px) {
+  .content-wrapper:has(.app-page-head) .ui-stat {padding:9px 7px;gap:6px}
+  .content-wrapper:has(.app-page-head) .ui-stat .ui-icon-tile {width:33px;height:33px;flex-basis:33px}
+  .content-wrapper:has(.app-page-head) .ui-stat-label {font-size:.63rem}
+  .content-wrapper:has(.app-page-head) .ui-table-card table.ui-table>tbody>tr:not(.ui-empty-row) {padding:8px;gap:0 7px}
+}
+
+/* Attendance marking controls and mobile roster cards. */
+.content-wrapper:has(.app-page-head) .ui-seg {
+  display:inline-flex;flex-wrap:wrap;gap:5px;padding:5px;border:1px solid #ecebfa;
+  border-radius:14px;background:#f5f5ff;
+}
+.content-wrapper:has(.app-page-head) .ui-seg button {
+  border:0;border-radius:10px;padding:9px 13px;background:transparent;
+  color:#696b88;font-weight:650;font-size:.82rem;
+}
+.content-wrapper:has(.app-page-head) .ui-seg button.on {
+  color:#fff;background:linear-gradient(100deg,#6135ed,#3e55f5);
+  box-shadow:0 4px 11px rgba(84,63,226,.17);
+}
+@media(max-width:767.98px) {
+  .content-wrapper:has(.app-page-head) table.ui-table.ui-boxed {border:0!important;overflow:visible!important}
+  .content-wrapper:has(.app-page-head) table.ui-table.ui-boxed thead {display:none}
+  .content-wrapper:has(.app-page-head) table.ui-table.ui-boxed tbody {display:grid;gap:9px;padding:0 2px 8px}
+  .content-wrapper:has(.app-page-head) table.ui-table.ui-boxed tbody tr {
+    display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:10px;
+    border:1px solid #ecebfa!important;border-radius:15px;background:#fff;
+  }
+  .content-wrapper:has(.app-page-head) table.ui-table.ui-boxed tbody td {
+    display:flex;align-items:center;gap:6px;padding:7px 2px!important;
+    border:0!important;white-space:normal;text-align:left!important;font-size:.76rem;
+  }
+  .content-wrapper:has(.app-page-head) table.ui-table.ui-boxed tbody td:before {
+    content:attr(data-label);color:#8586a1;font-size:.62rem;font-weight:750;
+    text-transform:uppercase;letter-spacing:.03em;flex:0 0 auto;
+  }
+  .content-wrapper:has(.app-page-head) table.ui-table.ui-boxed tbody td[data-label="#"] {display:none}
+  .content-wrapper:has(.app-page-head) table.ui-table.ui-boxed tbody td[data-label="Student"],
+  .content-wrapper:has(.app-page-head) table.ui-table.ui-boxed tbody td[data-label="Attendance"],
+  .content-wrapper:has(.app-page-head) table.ui-table.ui-boxed tbody td[data-label="Remarks"] {grid-column:1/-1}
+  .content-wrapper:has(.app-page-head) table.ui-table.ui-boxed .ui-att {flex-wrap:wrap}
+}
