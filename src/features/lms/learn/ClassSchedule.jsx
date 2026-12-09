@@ -82,6 +82,16 @@ export default function ClassSchedule({ allowJoin = true }) {
   );
   useAutoRefresh(() => { if (when === "upcoming") reload(); }, 60);
 
+  // On first load, land on the nearest day that actually has a class.
+  useEffect(() => {
+    if (when !== "upcoming" || !rows.length) return;
+    const hasSelectedDay = rows.some((row) => dateKey(row.start_at) === selectedDate);
+    if (!hasSelectedDay) {
+      const firstClassDay = [...rows].map((row) => dateKey(row.start_at)).filter(Boolean).sort()[0];
+      if (firstClassDay) setSelectedDate(firstClassDay);
+    }
+  }, [rows, when]);
+
   const liveRows = useMemo(() => rows.filter((row) => row.is_live), [rows]);
   const visibleRows = useMemo(() => {
     const sorted = [...rows].sort((a, b) => String(a.start_at || "").localeCompare(String(b.start_at || "")));
