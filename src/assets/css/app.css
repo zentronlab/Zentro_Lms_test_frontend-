@@ -487,3 +487,145 @@ html[data-bs-theme="dark"], [data-bs-theme="dark"] body {
     background: #fff !important; color: #20283a !important;
   }
 }
+
+
+/* =============================================================================
+   ZENTRO LIVE CLASSES — responsive learner experience
+   Light mode uses airy white cards; dark mode uses deep surfaces with contrast.
+   ============================================================================= */
+.content-wrapper:has(.lms-live-page) { padding-bottom: 104px; }
+.lms-live-page { --live-primary:#5034df; --live-primary-2:#6950f0; --live-ink:#171b45; --live-muted:#687092; --live-line:#e7e7f7; color:var(--live-ink); }
+.lms-live-welcome { display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:142px;margin:0 0 18px;padding:22px 24px;border:1px solid #e8e7ff;border-radius:23px;background:linear-gradient(115deg,#eef0ff 0%,#f4efff 58%,#edfaff 100%);overflow:hidden; }
+.lms-live-eyebrow { color:#6654cb;font-size:.68rem;font-weight:800;letter-spacing:.12em; }
+.lms-live-welcome h2 { margin:7px 0 4px;color:#171b45;font-size:clamp(1.35rem,3vw,1.9rem);font-weight:850;letter-spacing:-.04em; }
+.lms-live-welcome p { margin:0;color:#687092;font-size:.9rem; }
+.lms-live-welcome-art { display:grid;place-items:center;flex:0 0 94px;width:94px;height:94px;border-radius:28px;background:linear-gradient(145deg,#ddd8ff,#c9c5ff);color:#563de4;font-size:2.7rem;transform:rotate(5deg); }
+.lms-live-toolbar { display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px; }
+.lms-live-tabs { display:flex;gap:5px;padding:5px;border:1px solid var(--live-line);border-radius:14px;background:#fff; }
+.lms-live-tabs button { border:0;border-radius:10px;padding:9px 14px;background:transparent;color:#727793;font-size:.82rem;font-weight:700; }
+.lms-live-tabs button.active { color:#fff;background:linear-gradient(100deg,#6039e9,#4654ee);box-shadow:0 5px 12px #5034df30; }
+.lms-live-course-filter { display:flex;align-items:center;gap:9px;color:var(--live-muted);font-size:.78rem;font-weight:700; }
+.lms-live-course-filter .form-select { min-width:190px;max-width:250px;min-height:40px;border-radius:11px; }
+.lms-live-day-strip { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-bottom:23px; }
+.lms-live-day-strip button { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:83px;border:1px solid var(--live-line);border-radius:17px;background:#fff;color:var(--live-ink);box-shadow:0 4px 13px #28285a08; }
+.lms-live-day-strip button span,.lms-live-day-strip button small { color:var(--live-muted);font-size:.7rem;font-weight:650; }
+.lms-live-day-strip button strong { font-size:1.35rem;font-weight:850;line-height:1.2; }
+.lms-live-day-strip button.selected { border-color:transparent;background:linear-gradient(145deg,#5934e8,#3d4fe4);color:#fff;box-shadow:0 8px 18px #5034df35; }
+.lms-live-day-strip button.selected span,.lms-live-day-strip button.selected small { color:#e5e2ff; }
+.lms-live-section { margin:0 0 24px; }
+.lms-live-section-heading { display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px; }
+.lms-live-section-heading>div { display:flex;align-items:center;gap:10px;min-width:0; }
+.lms-live-section-heading h3 { margin:0;color:var(--live-ink);font-size:1.15rem;font-weight:850;letter-spacing:-.025em; }
+.lms-live-heading-icon { display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border-radius:13px;background:#eeeaff;color:#5c40e7;font-size:1.12rem; }
+.lms-live-heading-icon.calendar { background:#e9efff;color:#4262e9; }
+.lms-live-now-pill,.lms-live-status-now { display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:8px 12px;background:#f0edff;color:#5639df;font-size:.75rem;font-weight:800;white-space:nowrap; }
+.lms-live-now-pill>span,.lms-live-status-now>span,.lms-live-live-label>span { width:8px;height:8px;border-radius:50%;background:#f04458;box-shadow:0 0 0 3px #f044581c; }
+.lms-live-feature-card { padding:19px;border:1px solid #dcd8ff;border-radius:22px;background:radial-gradient(circle at 100% 0%,#e8e5ff 0,transparent 42%),#fff;box-shadow:0 9px 25px #4033a514; }
+.lms-live-feature-top { display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:18px;align-items:center; }
+.lms-live-live-label { display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;background:#f04458;color:#fff;font-size:.72rem;font-weight:850; }
+.lms-live-live-label>span { background:#fff;box-shadow:none; }
+.lms-live-feature-copy h2 { margin:11px 0 3px;color:#171b45;font-size:1.45rem;font-weight:850;line-height:1.2; }
+.lms-live-feature-copy>p { margin:0 0 10px;color:#737895;font-size:.82rem; }
+.lms-live-meta { display:flex;align-items:center;gap:8px;margin:6px 0;color:#545f83;font-size:.82rem; }
+.lms-live-meta i { width:15px;color:#6673a3;text-align:center; }
+.lms-live-feature-art { position:relative;display:grid;place-items:center;min-height:142px;border-radius:17px;background:linear-gradient(145deg,#1c2450,#343b78 58%,#5144b7);color:#d9d4ff;font-size:3.7rem;overflow:hidden; }
+.lms-live-feature-art:after { content:"";position:absolute;width:130px;height:130px;right:-35px;top:-42px;border:1px solid #ffffff35;border-radius:50%;box-shadow:0 0 0 18px #ffffff0d,0 0 0 36px #ffffff08; }
+.lms-live-feature-art span { position:absolute;bottom:11px;right:12px;color:#fff;font-size:.63rem;font-weight:850;letter-spacing:.13em; }
+.lms-live-join { margin-top:17px; }
+.lms-live-join .btn { display:flex;align-items:center;justify-content:center;width:100%;min-height:51px;border:0;border-radius:15px;background:linear-gradient(100deg,#6038e9,#4b43e9);color:#fff;font-size:.98rem;font-weight:800;box-shadow:0 7px 16px #5034df35; }
+.lms-live-join .btn:hover { color:#fff;filter:brightness(1.05); }
+.lms-live-upcoming-list { display:grid;gap:10px; }
+.lms-live-upcoming-card { display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px;border:1px solid var(--live-line);border-radius:19px;background:#fff;box-shadow:0 5px 17px #28285a08; }
+.lms-live-course-mark { display:grid;place-items:center;width:76px;height:76px;border-radius:15px;background:linear-gradient(145deg,#f0f2ff,#e9edff);color:#5262d9;font-size:2rem; }
+.lms-live-upcoming-title { color:var(--live-ink);font-size:.96rem;font-weight:850;line-height:1.3; }
+.lms-live-upcoming-course { margin:3px 0 5px;color:var(--live-muted);font-size:.76rem; }
+.lms-live-upcoming-card .lms-live-meta { margin:3px 0;font-size:.75rem; }
+.lms-live-card-status { align-self:start; }
+.lms-live-card-status .badge-status { white-space:nowrap; }
+.lms-live-card-action { margin-top:8px; }
+.lms-live-card-action .btn { border-radius:10px;font-weight:700; }
+.lms-live-see-all { border:0;background:transparent;color:#5639df;font-size:.82rem;font-weight:800;white-space:nowrap; }
+.lms-live-see-all i { margin-left:5px; }
+.lms-live-loading { padding:28px 12px;text-align:center;color:var(--live-muted); }
+.lms-live-refresh-note { display:flex;align-items:center;justify-content:center;gap:7px;margin:12px 0;color:var(--live-muted);font-size:.7rem; }
+.lms-live-page .card:has(.card-body.text-center) { border:1px dashed var(--live-line);border-radius:18px;background:#fff; }
+
+@media(max-width:767.98px) {
+  .content-wrapper:has(.lms-live-page) { padding:12px 11px 105px!important; }
+  .lms-live-welcome { min-height:116px;margin-bottom:14px;padding:17px;border-radius:20px; }
+  .lms-live-welcome h2 { font-size:1.35rem; }
+  .lms-live-welcome p { max-width:230px;font-size:.78rem; }
+  .lms-live-welcome-art { flex-basis:70px;width:70px;height:70px;border-radius:22px;font-size:2rem; }
+  .lms-live-toolbar { align-items:stretch;flex-direction:column;gap:10px;margin-bottom:13px; }
+  .lms-live-tabs { display:grid;grid-template-columns:1fr 1fr; }
+  .lms-live-tabs button { min-height:40px; }
+  .lms-live-course-filter { justify-content:space-between; }
+  .lms-live-course-filter .form-select { flex:1;max-width:none;min-width:0; }
+  .lms-live-day-strip { grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:19px; }
+  .lms-live-day-strip button { min-height:70px;border-radius:14px; }
+  .lms-live-day-strip button span,.lms-live-day-strip button small { font-size:.62rem; }
+  .lms-live-day-strip button strong { font-size:1.12rem; }
+  .lms-live-section { margin-bottom:20px; }
+  .lms-live-section-heading { margin-bottom:10px; }
+  .lms-live-section-heading h3 { font-size:1rem; }
+  .lms-live-heading-icon { flex-basis:34px;width:34px;height:34px;border-radius:11px;font-size:1rem; }
+  .lms-live-now-pill { padding:7px 9px;font-size:.68rem; }
+  .lms-live-feature-card { padding:14px;border-radius:19px; }
+  .lms-live-feature-top { grid-template-columns:minmax(0,1fr) 104px;gap:9px;align-items:start; }
+  .lms-live-feature-copy h2 { margin-top:9px;font-size:1.12rem; }
+  .lms-live-feature-copy>p { font-size:.73rem; }
+  .lms-live-feature-copy .lms-live-meta { gap:6px;font-size:.72rem; }
+  .lms-live-feature-art { min-height:108px;border-radius:14px;font-size:2.45rem; }
+  .lms-live-join { margin-top:13px; }
+  .lms-live-join .btn { min-height:47px;font-size:.9rem; }
+  .lms-live-upcoming-list { gap:9px; }
+  .lms-live-upcoming-card { grid-template-columns:58px minmax(0,1fr);gap:10px;padding:11px;border-radius:16px; }
+  .lms-live-course-mark { width:58px;height:58px;border-radius:13px;font-size:1.55rem; }
+  .lms-live-upcoming-title { font-size:.84rem; }
+  .lms-live-upcoming-course { font-size:.69rem; }
+  .lms-live-upcoming-card .lms-live-meta { font-size:.69rem; }
+  .lms-live-card-status { grid-column:2;grid-row:1;justify-self:start;margin-top:5px; }
+  .lms-live-card-action .btn { min-height:34px; }
+}
+@media(max-width:380px) {
+  .lms-live-feature-top { grid-template-columns:minmax(0,1fr) 84px; }
+  .lms-live-feature-art { min-height:92px;font-size:2rem; }
+  .lms-live-day-strip { gap:4px; }
+  .lms-live-day-strip button { min-height:65px; }
+  .lms-live-upcoming-card { grid-template-columns:50px minmax(0,1fr);gap:8px;padding:9px; }
+  .lms-live-course-mark { width:50px;height:50px;font-size:1.35rem; }
+}
+
+/* Keep this module readable in both app themes, overriding legacy global card rules. */
+[data-bs-theme="dark"] .lms-live-page { --live-ink:#edf2ff;--live-muted:#a9b5cb;--live-line:#34445a;color:var(--live-ink); }
+[data-bs-theme="dark"] .lms-live-welcome { border-color:#394564;background:linear-gradient(115deg,#202d48,#292640 60%,#193541); }
+[data-bs-theme="dark"] .lms-live-eyebrow { color:#b9adff; }
+[data-bs-theme="dark"] .lms-live-welcome h2,
+[data-bs-theme="dark"] .lms-live-section-heading h3 { color:#f0f3ff; }
+[data-bs-theme="dark"] .lms-live-welcome p { color:#b3bdd2; }
+[data-bs-theme="dark"] .lms-live-welcome-art { background:linear-gradient(145deg,#39376b,#344a83);color:#d8d2ff; }
+[data-bs-theme="dark"] .lms-live-tabs,
+[data-bs-theme="dark"] .lms-live-day-strip button,
+[data-bs-theme="dark"] .lms-live-upcoming-card,
+[data-bs-theme="dark"] .lms-live-feature-card,
+[data-bs-theme="dark"] .lms-live-page .card:has(.card-body.text-center) { background:#1b2738!important;border-color:#394960!important;color:#e7edf8!important; }
+[data-bs-theme="dark"] .lms-live-tabs button { color:#b6c1d5; }
+[data-bs-theme="dark"] .lms-live-tabs button.active { color:#fff;background:linear-gradient(100deg,#6849ed,#4c5fe9); }
+[data-bs-theme="dark"] .lms-live-day-strip button { box-shadow:none; }
+[data-bs-theme="dark"] .lms-live-day-strip button.selected { background:linear-gradient(145deg,#6849ed,#4c5fe9)!important; }
+[data-bs-theme="dark"] .lms-live-day-strip button span,
+[data-bs-theme="dark"] .lms-live-day-strip button small,
+[data-bs-theme="dark"] .lms-live-upcoming-course { color:#a9b5cb; }
+[data-bs-theme="dark"] .lms-live-feature-card { background:radial-gradient(circle at 100% 0%,#34315d 0,transparent 45%),#1b2738!important; }
+[data-bs-theme="dark"] .lms-live-feature-copy h2,
+[data-bs-theme="dark"] .lms-live-upcoming-title { color:#f0f3ff!important; }
+[data-bs-theme="dark"] .lms-live-meta { color:#c1cbe0; }
+[data-bs-theme="dark"] .lms-live-meta i { color:#aab7d6; }
+[data-bs-theme="dark"] .lms-live-heading-icon { background:#302d58;color:#c5baff; }
+[data-bs-theme="dark"] .lms-live-heading-icon.calendar { background:#26375b;color:#a9c0ff; }
+[data-bs-theme="dark"] .lms-live-now-pill { background:#302b55;color:#c8bcff; }
+[data-bs-theme="dark"] .lms-live-course-mark { background:#293653;color:#b9c4ff; }
+[data-bs-theme="dark"] .lms-live-card-status .badge-status { color:#172033; }
+[data-bs-theme="dark"] .lms-live-page .card:has(.card-body.text-center) { color:#c1cbe0!important; }
+[data-bs-theme="dark"] .lms-live-loading,
+[data-bs-theme="dark"] .lms-live-refresh-note { color:#a9b5cb; }
