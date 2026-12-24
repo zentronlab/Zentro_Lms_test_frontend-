@@ -1,7 +1,7 @@
 /* =============================================================================
  * FILE    : src/components/forms/AjaxSelect.jsx
  * PURPOSE : TYPE-TO-SEARCH picker for large lists (items ...). React version of
- *           liri_select_ajax (jQuery UI autocomplete): the server is asked as the user
+ *           zentro_select_ajax (jQuery UI autocomplete): the server is asked as the user
  *           types (250 ms delay) and answers [{ k, v, s }] (value, label, small text).
  *           Typing text that is not picked from the list = no value, and a required
  *           picker reports "Please pick a value from the list".
@@ -71,7 +71,7 @@ export default function AjaxSelect({
     <div ref={wrapRef} className="position-relative flex-grow-1" style={{ minWidth: 0, flex: "1 1 auto", width: "1%" }}>
       <input
         ref={input} type="search" name={name ? `${name}_text` : undefined}
-        className={`form-control liri-ajax-text ${size === "sm" ? "form-control-sm" : ""}`}
+        className={`form-control zentro-ajax-text ${size === "sm" ? "form-control-sm" : ""}`}
         style={{ borderTopLeftRadius: 0, borderBottomLeftRadius: 0 }}
         autoComplete="off" spellCheck={false} placeholder={placeholder} aria-label={placeholder}
         value={text} required={required} disabled={disabled} autoFocus={autoFocus}

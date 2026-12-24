@@ -1,6 +1,6 @@
 /* =============================================================================
  * FILE    : src/components\charts\ThemedChart.jsx
- * PURPOSE : Chart.js chart that follows the theme (liri_chart / liri_chart_colors):
+ * PURPOSE : Chart.js chart that follows the theme (zentro_chart / zentro_chart_colors):
  *           re-drawn with the new colours whenever theme / accent / density change.
  *
  *   <ThemedChart height={260} build={(c) => ({ type: "line", data: {...}, options: {...} })} />

@@ -12,7 +12,7 @@
  *    indigo, slate, emerald, cyan, violet, plum, amber, copper, crimson, graphite.
  *    Add your own preset by copying one block and changing 4 values.
  * 3. Theme (light/dark) is set on <html data-bs-theme="light|dark"> by
- *    static/js/liri_app.js (toggle button in the top bar, saved per browser).
+ *    static/js/zentro_app.js (toggle button in the top bar, saved per browser).
  * 4. DENSITY: <html data-app-density="compact|comfortable">. COMPACT is the default
  *    (MES / shop-floor screens: maximum data per screen, small even gaps).
  *    Users can switch to comfortable in the top-bar palette menu. Section 17.
@@ -146,7 +146,7 @@
 
 /* -----------------------------------------------------------------------------
  * 3. ACCENT PRESETS  (<html data-app-accent="...">) - 12 presets, switchable in the top bar.
- *    Names must match LIRI_ACCENTS in static/js/liri_app.js (swatches) and ACCENT_DEFAULT in .env
+ *    Names must match ZENTRO_ACCENTS in static/js/zentro_app.js (swatches) and ACCENT_DEFAULT in .env
  * -------------------------------------------------------------------------- */
 [data-app-accent|="teal"]                          { --app-primary:#0f7c80; --app-primary-rgb:15,124,128; --app-primary-hover:#0b6366; --app-primary-soft:#dff1f1; --app-sidebar-active-bg:#0f7c80; --app-sidebar-bg:#0d2a2e; --app-sidebar-hover-bg:#14413f; --app-table-head-bg:#164448; }
 [data-bs-theme="dark"][data-app-accent|="teal"]    { --app-primary:#3fb4b4; --app-primary-rgb:63,180,180; --app-primary-hover:#5ccaca; --app-primary-soft:#123536; --app-sidebar-active-bg:#1f6d6f; --app-sidebar-bg:#08151a; --app-sidebar-hover-bg:#10292b; --app-table-head-bg:#173c40; }
@@ -278,7 +278,7 @@ a { color: var(--app-primary); }
 .navbar .navbar-menu-wrapper { padding-left: 1rem; padding-right: 1rem; }
 .navbar .navbar-brand-wrapper .navbar-brand img { height: 26px; }
 .navbar .navbar-menu-wrapper .navbar-toggler { color: var(--app-navbar-text); font-size: 1.15rem; }
-#liri_skydash_divid_top_nav_title { color: var(--app-navbar-text) !important; font-size: 1.1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#zentro_skydash_divid_top_nav_title { color: var(--app-navbar-text) !important; font-size: 1.1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .app-topbar-btn {
   display: inline-flex; align-items: center; justify-content: center;
   width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--app-border);
@@ -351,7 +351,7 @@ a { color: var(--app-primary); }
   .sidebar-icon-only #sidebar .nav .nav-item .nav-link { justify-content: center; padding: .5rem 0; }
   .sidebar-icon-only #sidebar .nav .nav-item .nav-link i.menu-icon { margin-right: 0; }
   .sidebar-icon-only #sidebar .nav .nav-item .nav-link i.menu-arrow { display: none; }
-  /* fly-outs are position:fixed (top/left set by liri_app.js) so the scrolling menu list can't clip them */
+  /* fly-outs are position:fixed (top/left set by zentro_app.js) so the scrolling menu list can't clip them */
   .sidebar-icon-only #sidebar .nav .nav-item.hover-open .nav-link .menu-title {
     position: fixed !important; z-index: 1050; margin-left: 0 !important; bottom: auto !important; height: auto !important; background: var(--app-sidebar-bg); color: var(--app-sidebar-strong); border-radius: 0 6px 0 0; padding: .5rem .9rem; width: 190px; box-shadow: 4px 4px 14px rgba(0, 0, 0, .3);
   }
@@ -401,7 +401,7 @@ a { color: var(--app-primary); }
 
 
 /* -----------------------------------------------------------------------------
- * 8. TABLES (liri_table output)
+ * 8. TABLES (zentro_table output)
  * -------------------------------------------------------------------------- */
 .table { --bs-table-bg: var(--app-surface); --bs-table-color: var(--app-text); --bs-table-border-color: var(--app-border); --bs-table-hover-bg: var(--app-table-hover); --bs-table-hover-color: var(--app-text); --bs-table-striped-bg: var(--app-surface-2); color: var(--app-text); font-variant-numeric: tabular-nums; }
 .table > :not(caption) > * > * { border-color: var(--app-border); }
@@ -418,7 +418,7 @@ a { color: var(--app-primary); }
 .table-header-bg { border-color: var(--app-table-head-bg) !important; }
 .table-responsive { border-radius: 8px; background: var(--app-surface); -webkit-overflow-scrolling: touch; }
 table.rounded-top-4 { border-top-left-radius: .7rem !important; border-top-right-radius: .7rem !important; }
-/* liri_table type-3 total rows */
+/* zentro_table type-3 total rows */
 .table > thead:last-child > tr > td { background: var(--app-surface-2); font-weight: 700; }
 /* Results area wrapper used by every search page */
 .app-result-wrap { background: var(--app-surface); border: 1px solid var(--app-border); border-radius: var(--app-radius); padding: .5rem .75rem; box-shadow: var(--app-shadow); }
@@ -427,7 +427,7 @@ table.rounded-top-4 { border-top-left-radius: .7rem !important; border-top-right
 
 
 /* -----------------------------------------------------------------------------
- * 9. FORMS (liri_form output) + bootstrap-select
+ * 9. FORMS (zentro_form output) + bootstrap-select
  * -------------------------------------------------------------------------- */
 .form-control, .form-select, .input-group-text {
   background-color: var(--app-surface); color: var(--app-text); border-color: var(--app-border);
@@ -462,19 +462,19 @@ label.required::after, .input-group-text.required::after { content: " *"; color:
 .bs-searchbox > input { padding: .5rem .8rem; }
 .form-select option:checked, .form-select option:hover { background-color: var(--app-primary) !important; color: #fff !important; }
 
-/* Type-to-search (liri-ajax-select -> jQuery UI autocomplete) */
+/* Type-to-search (zentro-ajax-select -> jQuery UI autocomplete) */
 .ui-autocomplete { max-height: 300px; overflow-y: auto; overflow-x: hidden; z-index: 2000 !important; background: var(--app-surface) !important; color: var(--app-text); border: 1px solid var(--app-border) !important; border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .15); padding: .25rem 0; font-family: var(--bs-body-font-family); font-size: .9rem; }
 .ui-autocomplete .ui-menu-item-wrapper { padding: .45rem .8rem; border: 0 !important; margin: 0 !important; }
 .ui-autocomplete .ui-menu-item-wrapper.ui-state-active { background: var(--app-primary) !important; color: #fff !important; }
 .ui-autocomplete .ui-menu-item-wrapper.ui-state-active small { color: rgba(255, 255, 255, .8) !important; }
 .ui-autocomplete .ui-state-disabled { opacity: .7; padding: .45rem .8rem; }
 @media (pointer: coarse) { .ui-autocomplete .ui-menu-item-wrapper { padding: .7rem .9rem; } }
-.liri-ajax-text { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3e%3cpath fill='%238a99ab' d='M416 208c0 45.9-14.9 88.3-40 122.7l126.6 126.7a32 32 0 0 1-45.3 45.3L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0s208 93.1 208 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z'/%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right .6rem center; background-size: .8rem; padding-right: 1.8rem !important; }
+.zentro-ajax-text { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3e%3cpath fill='%238a99ab' d='M416 208c0 45.9-14.9 88.3-40 122.7l126.6 126.7a32 32 0 0 1-45.3 45.3L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0s208 93.1 208 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z'/%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right .6rem center; background-size: .8rem; padding-right: 1.8rem !important; }
 
 /* Inline entry forms (Quick Entry page) */
 .app-entry-form { background: var(--app-surface); border: 1px solid var(--app-border); border-radius: var(--app-radius); box-shadow: var(--app-shadow); padding: 1rem; }
 .app-entry-form .form-section-title { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--app-text-muted); margin: .25rem 0 .5rem; }
-.liri-inline-msg:empty { display: none; }
+.zentro-inline-msg:empty { display: none; }
 
 /* Small screens: let long labels shrink instead of squeezing the input */
 @media (max-width: 575.98px) {
@@ -531,7 +531,7 @@ label.required::after, .input-group-text.required::after { content: " *"; color:
 
 
 /* -----------------------------------------------------------------------------
- * 11. MODALS (liri_form modal forms)
+ * 11. MODALS (zentro_form modal forms)
  * -------------------------------------------------------------------------- */
 .modal-content { background: var(--app-surface); color: var(--app-text); border: 1px solid var(--app-border); border-radius: var(--app-radius); }
 .modal-header, .modal-footer { border-color: var(--app-border); }
@@ -648,7 +648,7 @@ label.required::after, .input-group-text.required::after { content: " *"; color:
 .navbar .navbar-menu-wrapper .navbar-nav .nav-item { margin-left: .15rem; margin-right: .15rem; }
 @media (max-width: 991.98px) {
   .navbar .navbar-menu-wrapper { padding-left: .5rem; padding-right: .5rem; }
-  #liri_skydash_divid_top_nav_title { font-size: .95rem; }
+  #zentro_skydash_divid_top_nav_title { font-size: .95rem; }
   .content-wrapper { padding: .75rem !important; }
 }
 @media (max-width: 575.98px) {
@@ -701,9 +701,9 @@ html[data-app-density="compact"] { font-size: 13.5px; }      /* comfortable: 15p
 [data-app-density="compact"] #sidebar-nav { height: calc(100vh - var(--app-nav-h) - 56px); }
 
 /* ---- gaps between cards / tiles stay clear ---- */
-[data-app-density="compact"] #liri_skydash_divid_content .g-3,
-[data-app-density="compact"] #liri_skydash_divid_content .g-4 { --bs-gutter-x: var(--app-gap); --bs-gutter-y: var(--app-gap); }
-[data-app-density="compact"] #liri_skydash_divid_content .mb-3 { margin-bottom: var(--app-gap) !important; }
+[data-app-density="compact"] #zentro_skydash_divid_content .g-3,
+[data-app-density="compact"] #zentro_skydash_divid_content .g-4 { --bs-gutter-x: var(--app-gap); --bs-gutter-y: var(--app-gap); }
+[data-app-density="compact"] #zentro_skydash_divid_content .mb-3 { margin-bottom: var(--app-gap) !important; }
 
 /* ---- cards / panels / KPI tiles: smaller text, normal breathing room ---- */
 [data-app-density="compact"] .card .card-body { padding: .85rem 1rem; }
@@ -745,23 +745,23 @@ html[data-app-density="compact"] { font-size: 13.5px; }      /* comfortable: 15p
 
 
 /* =============================================================================
- * 18. LIRI_FORM CONTAINERS + PAGE MARGINS
- *     liri_form wraps the search form and results in its own boxes:
+ * 18. ZENTRO_FORM CONTAINERS + PAGE MARGINS
+ *     zentro_form wraps the search form and results in its own boxes:
  *       .lbs5_search_form_outer / .lbs5_search_result_outer / .lbs5_search_result_item_inner
  *     (they carry "bg-white" - themed here so dark mode works)
  * ========================================================================== */
-#liri_skydash_divid_content { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
-@media (max-width: 991.98px) { #liri_skydash_divid_content { padding-left: .75rem !important; padding-right: .75rem !important; } }
-@media (max-width: 575.98px) { #liri_skydash_divid_content { padding-left: .5rem !important; padding-right: .5rem !important; } }
+#zentro_skydash_divid_content { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+@media (max-width: 991.98px) { #zentro_skydash_divid_content { padding-left: .75rem !important; padding-right: .75rem !important; } }
+@media (max-width: 575.98px) { #zentro_skydash_divid_content { padding-left: .5rem !important; padding-right: .5rem !important; } }
 /* page-level rows: no negative margins / column padding, so every page lines up with the
    content padding above (rows with g-* gutters - dashboards - keep their own spacing) */
-#liri_skydash_divid_content > .row:not([class*="g-"]) { margin-left: 0; margin-right: 0; }
-#liri_skydash_divid_content > .row:not([class*="g-"]) > [class*="col-"] { padding-left: 0; padding-right: 0; }
+#zentro_skydash_divid_content > .row:not([class*="g-"]) { margin-left: 0; margin-right: 0; }
+#zentro_skydash_divid_content > .row:not([class*="g-"]) > [class*="col-"] { padding-left: 0; padding-right: 0; }
 /* search page wrappers: remove the stacked px-2 + negative row margins so cards line up with the page edges */
-#liri_skydash_divid_content [id^="search_form_div_"] { padding-left: 0 !important; padding-right: 0 !important; }
-#liri_skydash_divid_content [id^="search_form_div_"] > .container-fluid { padding-left: 0 !important; padding-right: 0 !important; }
-#liri_skydash_divid_content .row:has(> .lbs5_search_form_outer),
-#liri_skydash_divid_content .row:has(> .lbs5_search_result_outer) { margin-left: 0; margin-right: 0; }
+#zentro_skydash_divid_content [id^="search_form_div_"] { padding-left: 0 !important; padding-right: 0 !important; }
+#zentro_skydash_divid_content [id^="search_form_div_"] > .container-fluid { padding-left: 0 !important; padding-right: 0 !important; }
+#zentro_skydash_divid_content .row:has(> .lbs5_search_form_outer),
+#zentro_skydash_divid_content .row:has(> .lbs5_search_result_outer) { margin-left: 0; margin-right: 0; }
 .lbs5_search_form_outer, .lbs5_search_result_outer, .lbs5_search_result_item_inner {
   background: var(--app-surface) !important; color: var(--app-text);
   border: 1px solid var(--app-border); border-radius: var(--app-radius) !important; box-shadow: var(--app-shadow);
@@ -769,7 +769,7 @@ html[data-app-density="compact"] { font-size: 13.5px; }      /* comfortable: 15p
 .lbs5_search_form_outer { padding: 1rem 1.1rem .5rem !important; margin-bottom: var(--app-gap, .85rem) !important; }
 .lbs5_search_result_outer { padding: .4rem 1.1rem .6rem !important; margin-bottom: var(--app-gap, .85rem) !important; }
 .lbs5_search_result_item_outer { margin-bottom: var(--app-gap, .85rem) !important; }
-/* our own result wrapper inside liri_form's result box: no second card */
+/* our own result wrapper inside zentro_form's result box: no second card */
 .lbs5_search_result_outer .app-result-wrap { border: 0; box-shadow: none; padding: 0; background: transparent; }
 /* dark theme: Bootstrap "light" utility colours used by libraries */
 [data-bs-theme="dark"] .bg-white { background-color: var(--app-surface) !important; }
@@ -826,9 +826,9 @@ html[data-app-density="compact"] { font-size: 13.5px; }      /* comfortable: 15p
 
 /* =============================================================================
  * 21. FLOATING BOTTOM DOCK - tablets and phones (below 1200px)
- *     Built by liri_skydash_create_dock() (static/js/liri_skydash_menu.js).
+ *     Built by zentro_skydash_create_dock() (static/js/zentro_skydash_menu.js).
  *     Below 1200px the left menu + hamburgers are hidden and the dock takes over.
- *     Change the breakpoint here AND in LIRI_DOCK_MAX_WIDTH (js).
+ *     Change the breakpoint here AND in ZENTRO_DOCK_MAX_WIDTH (js).
  * ========================================================================== */
 .app-dock, .app-dock-pop { display: none; }
 @media (max-width: 1199.98px) {
@@ -940,62 +940,62 @@ html[data-app-density="compact"] { font-size: 13.5px; }      /* comfortable: 15p
 }
 
 /* =============================================================================
- * 22. LIRI_TABLE PAGER BAR - [page + refresh]  [title / sub-title]  [prev + next]
+ * 22. ZENTRO_TABLE PAGER BAR - [page + refresh]  [title / sub-title]  [prev + next]
  * ========================================================================== */
-.liri-table-bar { display: flex; align-items: center; gap: .5rem; width: 100%; padding: .45rem 0; flex-wrap: wrap; }
-.liri-table-bar-left, .liri-table-bar-right { display: flex; align-items: center; gap: .25rem; flex: 0 0 auto; }
-.liri-table-bar-right { margin-left: auto; }
-.liri-table-bar.has-title .liri-table-bar-title { flex: 1 1 200px; min-width: 0; text-align: center; order: 0; }
-.liri-table-bar-title .liri-table-title { margin: 0 !important; padding: 0 !important; line-height: 1.25; font-size: 1.05rem; }
-.liri-table-bar-title .liri-table-subtitle { margin: 0 !important; padding: 0 !important; font-size: .78rem; color: var(--app-text-muted); line-height: 1.3; }
+.zentro-table-bar { display: flex; align-items: center; gap: .5rem; width: 100%; padding: .45rem 0; flex-wrap: wrap; }
+.zentro-table-bar-left, .zentro-table-bar-right { display: flex; align-items: center; gap: .25rem; flex: 0 0 auto; }
+.zentro-table-bar-right { margin-left: auto; }
+.zentro-table-bar.has-title .zentro-table-bar-title { flex: 1 1 200px; min-width: 0; text-align: center; order: 0; }
+.zentro-table-bar-title .zentro-table-title { margin: 0 !important; padding: 0 !important; line-height: 1.25; font-size: 1.05rem; }
+.zentro-table-bar-title .zentro-table-subtitle { margin: 0 !important; padding: 0 !important; font-size: .78rem; color: var(--app-text-muted); line-height: 1.3; }
 /* phones: title on its own line above the controls */
 @media (max-width: 575.98px) {
-  .liri-table-bar.has-title .liri-table-bar-title { order: -1; flex-basis: 100%; }
+  .zentro-table-bar.has-title .zentro-table-bar-title { order: -1; flex-basis: 100%; }
 }
 @media print {
-  .liri-table-bar { padding: 0 0 .3rem; }
-  .liri-table-bar-title { flex-basis: 100% !important; }
+  .zentro-table-bar { padding: 0 0 .3rem; }
+  .zentro-table-bar-title { flex-basis: 100% !important; }
 }
-/* sortable headers (liri_table click-to-sort) */
-.liri-sort-th { cursor: pointer; user-select: none; white-space: nowrap; }
-.liri-sort-th:hover { filter: brightness(1.15); }
-.liri-sort-icon { margin-left: .35rem; font-size: .7em; opacity: .45; }
-.liri-sort-icon.active { opacity: 1; }
-@media print { .liri-sort-icon { display: none; } }
-/* quick search box (liri_table) */
-.liri-table-qs { position: relative; display: inline-flex; align-items: center; margin-right: .35rem; }
-.liri-table-qs > i { position: absolute; left: .6rem; font-size: .75rem; color: var(--app-text-muted); pointer-events: none; }
-.liri-table-qs .liri-qs-input { width: 190px; min-height: 2rem; padding: .25rem 3.4rem .25rem 1.8rem; font-size: .85rem; border: 1px solid var(--app-border); border-radius: 8px; background: var(--app-surface); color: var(--app-text); transition: width .15s ease, border-color .15s ease; }
-.liri-table-qs .liri-qs-input:focus { outline: 0; width: 240px; border-color: var(--app-primary); box-shadow: 0 0 0 .2rem rgba(var(--app-primary-rgb), .15); }
-.liri-table-qs .liri-qs-input::-webkit-search-cancel-button { cursor: pointer; }
-.liri-table-qs .liri-qs-count { position: absolute; right: .6rem; font-size: .7rem; color: var(--app-text-muted); pointer-events: none; font-variant-numeric: tabular-nums; }
-.liri-table-bar-qs { justify-content: flex-end; }
-tr.liri-qs-hidden { display: none !important; }
-@media (pointer: coarse) { .liri-table-qs .liri-qs-input { min-height: 38px; font-size: 16px; } }
-@media (max-width: 575.98px) { .liri-table-bar-right { width: 100%; justify-content: flex-end; } .liri-table-qs { flex: 1 1 auto; } .liri-table-qs .liri-qs-input, .liri-table-qs .liri-qs-input:focus { width: 100%; } }
+/* sortable headers (zentro_table click-to-sort) */
+.zentro-sort-th { cursor: pointer; user-select: none; white-space: nowrap; }
+.zentro-sort-th:hover { filter: brightness(1.15); }
+.zentro-sort-icon { margin-left: .35rem; font-size: .7em; opacity: .45; }
+.zentro-sort-icon.active { opacity: 1; }
+@media print { .zentro-sort-icon { display: none; } }
+/* quick search box (zentro_table) */
+.zentro-table-qs { position: relative; display: inline-flex; align-items: center; margin-right: .35rem; }
+.zentro-table-qs > i { position: absolute; left: .6rem; font-size: .75rem; color: var(--app-text-muted); pointer-events: none; }
+.zentro-table-qs .zentro-qs-input { width: 190px; min-height: 2rem; padding: .25rem 3.4rem .25rem 1.8rem; font-size: .85rem; border: 1px solid var(--app-border); border-radius: 8px; background: var(--app-surface); color: var(--app-text); transition: width .15s ease, border-color .15s ease; }
+.zentro-table-qs .zentro-qs-input:focus { outline: 0; width: 240px; border-color: var(--app-primary); box-shadow: 0 0 0 .2rem rgba(var(--app-primary-rgb), .15); }
+.zentro-table-qs .zentro-qs-input::-webkit-search-cancel-button { cursor: pointer; }
+.zentro-table-qs .zentro-qs-count { position: absolute; right: .6rem; font-size: .7rem; color: var(--app-text-muted); pointer-events: none; font-variant-numeric: tabular-nums; }
+.zentro-table-bar-qs { justify-content: flex-end; }
+tr.zentro-qs-hidden { display: none !important; }
+@media (pointer: coarse) { .zentro-table-qs .zentro-qs-input { min-height: 38px; font-size: 16px; } }
+@media (max-width: 575.98px) { .zentro-table-bar-right { width: 100%; justify-content: flex-end; } .zentro-table-qs { flex: 1 1 auto; } .zentro-table-qs .zentro-qs-input, .zentro-table-qs .zentro-qs-input:focus { width: 100%; } }
 
-/* column chooser (liri_table "Columns" button) */
-.liri-cols { position: relative; display: inline-flex; margin-right: .35rem; }
-.liri-col-hidden { display: none !important; }
-.liri-cols-panel {
+/* column chooser (zentro_table "Columns" button) */
+.zentro-cols { position: relative; display: inline-flex; margin-right: .35rem; }
+.zentro-col-hidden { display: none !important; }
+.zentro-cols-panel {
   position: absolute; z-index: 1045; top: calc(100% + 6px); right: 0; width: 270px;
   background: var(--app-surface); border: 1px solid var(--app-border); border-radius: 12px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, .18); padding: .4rem; text-align: left;
 }
-.liri-cols-head { font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--app-text-muted); padding: .35rem .5rem; }
-.liri-cols-list { max-height: min(55vh, 420px); overflow-y: auto; scrollbar-width: thin; }
-.liri-cols-item { display: flex; align-items: center; gap: .4rem; padding: .25rem .4rem; border-radius: 8px; }
-.liri-cols-item:hover { background: var(--app-surface-2); }
-.liri-cols-item label { flex: 1 1 auto; display: flex; align-items: center; gap: .5rem; margin: 0; cursor: pointer; font-size: .86rem; color: var(--app-text); min-width: 0; }
-.liri-cols-item label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.liri-cols-item .form-check-input { position: static; opacity: 1; margin: 0; flex: 0 0 auto; }
-.liri-cols-move { display: inline-flex; gap: 2px; }
-.liri-cols-move button { width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--app-text-muted); display: inline-flex; align-items: center; justify-content: center; font-size: .72rem; padding: 0; }
-.liri-cols-move button:hover:not([disabled]) { background: var(--app-primary-soft); color: var(--app-primary); }
-.liri-cols-move button[disabled] { opacity: .3; cursor: default; }
-.liri-cols-foot { display: flex; justify-content: space-between; gap: .5rem; padding: .45rem .35rem .2rem; border-top: 1px solid var(--app-border); margin-top: .3rem; }
-@media (pointer: coarse) { .liri-cols-move button { width: 36px; height: 36px; } .liri-cols-item { padding: .35rem .4rem; } }
-@media (max-width: 575.98px) { .liri-cols-panel { position: fixed; left: 8px; right: 8px; top: auto; bottom: 90px; width: auto; } }
+.zentro-cols-head { font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--app-text-muted); padding: .35rem .5rem; }
+.zentro-cols-list { max-height: min(55vh, 420px); overflow-y: auto; scrollbar-width: thin; }
+.zentro-cols-item { display: flex; align-items: center; gap: .4rem; padding: .25rem .4rem; border-radius: 8px; }
+.zentro-cols-item:hover { background: var(--app-surface-2); }
+.zentro-cols-item label { flex: 1 1 auto; display: flex; align-items: center; gap: .5rem; margin: 0; cursor: pointer; font-size: .86rem; color: var(--app-text); min-width: 0; }
+.zentro-cols-item label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zentro-cols-item .form-check-input { position: static; opacity: 1; margin: 0; flex: 0 0 auto; }
+.zentro-cols-move { display: inline-flex; gap: 2px; }
+.zentro-cols-move button { width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--app-text-muted); display: inline-flex; align-items: center; justify-content: center; font-size: .72rem; padding: 0; }
+.zentro-cols-move button:hover:not([disabled]) { background: var(--app-primary-soft); color: var(--app-primary); }
+.zentro-cols-move button[disabled] { opacity: .3; cursor: default; }
+.zentro-cols-foot { display: flex; justify-content: space-between; gap: .5rem; padding: .45rem .35rem .2rem; border-top: 1px solid var(--app-border); margin-top: .3rem; }
+@media (pointer: coarse) { .zentro-cols-move button { width: 36px; height: 36px; } .zentro-cols-item { padding: .35rem .4rem; } }
+@media (max-width: 575.98px) { .zentro-cols-panel { position: fixed; left: 8px; right: 8px; top: auto; bottom: 90px; width: auto; } }
 
 /* bootstrap-select inside forms: the wrapper copies the select's "form-select" class and
    drew a second border around the button (double / overlapping border in input groups).
@@ -1010,24 +1010,24 @@ tr.liri-qs-hidden { display: none !important; }
 .input-group > .input-group-text + .bootstrap-select { margin-left: -1px !important; }
 
 
-/* liri_table page selector - same size / border / hover as the Refresh, Prev and Next buttons.
+/* zentro_table page selector - same size / border / hover as the Refresh, Prev and Next buttons.
    It becomes a bootstrap-select (type a page number to jump); the wrapper copies the button
    classes, so the wrapper is made invisible and only the inner button is styled. */
-.bootstrap-select.liri-page-select { border: 0 !important; padding: 0 !important; background: transparent !important; box-shadow: none !important; width: auto !important; height: auto !important; min-height: 0 !important; }
-.bootstrap-select.liri-page-select > .dropdown-toggle {
+.bootstrap-select.zentro-page-select { border: 0 !important; padding: 0 !important; background: transparent !important; box-shadow: none !important; width: auto !important; height: auto !important; min-height: 0 !important; }
+.bootstrap-select.zentro-page-select > .dropdown-toggle {
   height: auto; min-height: 0 !important; padding: .35rem .7rem !important; font-size: .85rem !important; line-height: 1rem; font-weight: 500; box-shadow: none !important;
   color: var(--app-text) !important; border: 1px solid var(--app-border) !important; background: var(--app-surface) !important; border-radius: 6px !important;
 }
-.bootstrap-select.liri-page-select > .dropdown-toggle:hover, .bootstrap-select.liri-page-select.show > .dropdown-toggle, .bootstrap-select.liri-page-select > .dropdown-toggle:focus {
+.bootstrap-select.zentro-page-select > .dropdown-toggle:hover, .bootstrap-select.zentro-page-select.show > .dropdown-toggle, .bootstrap-select.zentro-page-select > .dropdown-toggle:focus {
   color: var(--app-primary) !important; border-color: var(--app-primary) !important; background: var(--app-primary-soft) !important; outline: 0 !important;
 }
-.bootstrap-select.liri-page-select > .dropdown-toggle .filter-option-inner-inner { padding-right: .35rem; }
-.bootstrap-select.liri-page-select > .dropdown-toggle::after { margin-left: .1rem; }
-[data-app-density="compact"] .bootstrap-select.liri-page-select > .dropdown-toggle { padding: .32rem .7rem !important; font-size: .82rem !important; }
-@media (pointer: coarse) { .bootstrap-select.liri-page-select > .dropdown-toggle { min-height: 40px !important; } [data-app-density="compact"] .bootstrap-select.liri-page-select > .dropdown-toggle { min-height: 38px !important; } }
-.bootstrap-select.liri-page-select .dropdown-menu { text-align: left; font-size: .85rem; }
+.bootstrap-select.zentro-page-select > .dropdown-toggle .filter-option-inner-inner { padding-right: .35rem; }
+.bootstrap-select.zentro-page-select > .dropdown-toggle::after { margin-left: .1rem; }
+[data-app-density="compact"] .bootstrap-select.zentro-page-select > .dropdown-toggle { padding: .32rem .7rem !important; font-size: .82rem !important; }
+@media (pointer: coarse) { .bootstrap-select.zentro-page-select > .dropdown-toggle { min-height: 40px !important; } [data-app-density="compact"] .bootstrap-select.zentro-page-select > .dropdown-toggle { min-height: 38px !important; } }
+.bootstrap-select.zentro-page-select .dropdown-menu { text-align: left; font-size: .85rem; }
 /* plain <select> fallback (bootstrap-select not loaded) */
-select.liri-page-select { box-shadow: none !important; color: var(--app-text); border-color: var(--app-border) !important; background-color: var(--app-surface); }
+select.zentro-page-select { box-shadow: none !important; color: var(--app-text); border-color: var(--app-border) !important; background-color: var(--app-surface); }
 
 /* bootstrap-select: centre the selected text vertically (the button is stretched to the
    field height, but bootstrap-select pins its text block to the top) */
@@ -1036,17 +1036,17 @@ select.liri-page-select { box-shadow: none !important; color: var(--app-text); b
 .bootstrap-select > .dropdown-toggle .filter-option-inner { flex: 1 1 auto; min-width: 0; padding-right: .25rem; }
 .bootstrap-select > .dropdown-toggle .filter-option-inner-inner { line-height: 1.25; white-space: nowrap; }
 .bootstrap-select > .dropdown-toggle::after { flex: 0 0 auto; margin-top: 0 !important; }
-/* the page selector in the liri_table pager keeps its button-like padding */
-.bootstrap-select.liri-page-select > .dropdown-toggle { padding-top: .35rem !important; padding-bottom: .35rem !important; }
-[data-app-density="compact"] .bootstrap-select.liri-page-select > .dropdown-toggle { padding-top: .32rem !important; padding-bottom: .32rem !important; }
-.bootstrap-select.liri-page-select > .dropdown-toggle .filter-option-inner-inner { line-height: 1rem; }
+/* the page selector in the zentro_table pager keeps its button-like padding */
+.bootstrap-select.zentro-page-select > .dropdown-toggle { padding-top: .35rem !important; padding-bottom: .35rem !important; }
+[data-app-density="compact"] .bootstrap-select.zentro-page-select > .dropdown-toggle { padding-top: .32rem !important; padding-bottom: .32rem !important; }
+.bootstrap-select.zentro-page-select > .dropdown-toggle .filter-option-inner-inner { line-height: 1rem; }
 
-/* liri_table "Filter rows..." box - same height / corners / font as the pager buttons
+/* zentro_table "Filter rows..." box - same height / corners / font as the pager buttons
    (Page select, Refresh, Columns, Prev, Next) */
-.liri-table-qs .liri-qs-input { min-height: 0; height: auto; padding-top: .35rem; padding-bottom: .35rem; line-height: 1rem; font-size: .85rem; border-radius: 6px; }
-[data-app-density="compact"] .liri-table-qs .liri-qs-input { padding-top: .32rem; padding-bottom: .32rem; font-size: .82rem; }
-.liri-table-qs .liri-qs-input:hover { border-color: var(--app-primary); }
-@media (pointer: coarse) { .liri-table-qs .liri-qs-input { min-height: 40px; font-size: 16px; } [data-app-density="compact"] .liri-table-qs .liri-qs-input { min-height: 38px; font-size: 16px; } }
+.zentro-table-qs .zentro-qs-input { min-height: 0; height: auto; padding-top: .35rem; padding-bottom: .35rem; line-height: 1rem; font-size: .85rem; border-radius: 6px; }
+[data-app-density="compact"] .zentro-table-qs .zentro-qs-input { padding-top: .32rem; padding-bottom: .32rem; font-size: .82rem; }
+.zentro-table-qs .zentro-qs-input:hover { border-color: var(--app-primary); }
+@media (pointer: coarse) { .zentro-table-qs .zentro-qs-input { min-height: 40px; font-size: 16px; } [data-app-density="compact"] .zentro-table-qs .zentro-qs-input { min-height: 38px; font-size: 16px; } }
 
 /* Rounded table edges: the 8px rounded wrapper used to clip the cell borders, so the outer
    edge vanished at the corners. The outer border is now drawn by the table itself
@@ -1060,7 +1060,7 @@ select.liri-page-select { box-shadow: none !important; color: var(--app-text); b
 .table-responsive > table.table-bordered > :is(thead, tbody, tfoot) > tr > :is(th, td) { border-width: 0 1px 1px 0 !important; }
 .table-responsive > table.table-bordered > :is(thead, tbody, tfoot) > tr > :is(th, td):last-child { border-right-width: 0 !important; }
 .table-responsive > table.table-bordered > :is(thead, tbody, tfoot):last-child > tr:last-child > :is(th, td) { border-bottom-width: 0 !important; }
-/* sticky floating header copy (liri-sticky): square, no outer border */
+/* sticky floating header copy (zentro-sticky): square, no outer border */
 .table-responsive > table.table-bordered.tableFloatingHeader { border-radius: 0 !important; border-width: 0 !important; }
 @media print {
   .table-responsive > table.table-bordered { border-collapse: collapse !important; border: 1px solid #000 !important; border-radius: 0 !important; overflow: visible; }
@@ -1068,7 +1068,7 @@ select.liri-page-select { box-shadow: none !important; color: var(--app-text); b
 }
 
 /* -----------------------------------------------------------------------------
- * PRINT - fit wide liri_table tables to the paper width (A4 portrait and up)
+ * PRINT - fit wide zentro_table tables to the paper width (A4 portrait and up)
  * Cells may wrap, padding / font shrink, the table takes exactly the page width.
  * Columns whose header has "d-print-none" (Action) are left out entirely.
  * For very wide reports choose Landscape in the print dialog, or hide columns
@@ -1087,7 +1087,7 @@ select.liri-page-select { box-shadow: none !important; color: var(--app-text); b
   /* flex rows are not split over pages by Chrome (the whole table jumped to page 2) */
   .content-wrapper .row, .lbs5_search_result_outer, .lbs5_search_result_item_inner { display: block !important; }
   .content-wrapper .row > * { width: 100% !important; max-width: 100% !important; }
-  .liri-table-bar { display: flex !important; }
+  .zentro-table-bar { display: flex !important; }
   .content-wrapper, .main-panel .content-wrapper, .container-fluid, .row { padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; margin-right: 0 !important; }
   .row > * { padding-left: 0 !important; padding-right: 0 !important; }
   .app-result-wrap, .card, .app-panel,
@@ -1106,7 +1106,7 @@ select.liri-page-select { box-shadow: none !important; color: var(--app-text); b
   table.table > tbody > tr > :is(td, th).text-end, table.table > tbody > tr > :is(td, th).text-center { white-space: nowrap !important; }
   table.table tr { page-break-inside: avoid; break-inside: avoid; }
   table.table > thead { display: table-header-group; }          /* header repeats on every page */
-  .liri-table-bar .liri-table-title { font-size: 11pt !important; }
-  .liri-table-bar .liri-table-subtitle { font-size: 8pt !important; }
+  .zentro-table-bar .zentro-table-title { font-size: 11pt !important; }
+  .zentro-table-bar .zentro-table-subtitle { font-size: 8pt !important; }
   .tableFloatingHeader { display: none !important; }            /* sticky header copy */
 }

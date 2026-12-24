@@ -6,10 +6,10 @@
 
 /* sticky table headers (replaces jquery.stickytableheaders): long reports scroll inside
    their box and the header row stays visible */
-.liri-sticky-wrap { max-height: calc(100vh - 190px); }
-.liri-sticky-wrap > table.liri-sticky > thead:first-child > tr > td,
-.liri-sticky-wrap > table.liri-sticky > thead:first-child > tr > th { position: sticky; top: 0; z-index: 2; }
-@media print { .liri-sticky-wrap { max-height: none; overflow: visible !important; } }
+.zentro-sticky-wrap { max-height: calc(100vh - 190px); }
+.zentro-sticky-wrap > table.zentro-sticky > thead:first-child > tr > td,
+.zentro-sticky-wrap > table.zentro-sticky > thead:first-child > tr > th { position: sticky; top: 0; z-index: 2; }
+@media print { .zentro-sticky-wrap { max-height: none; overflow: visible !important; } }
 
 /* SelectPicker: keyboard-highlighted row + full-width list */
 .bootstrap-select .dropdown-menu .dropdown-item { cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -18,7 +18,7 @@
 .bootstrap-select > .dropdown-toggle { width: 100%; text-align: left; }
 
 /* AjaxSelect inside an input group behaves like the input it replaced */
-.input-group > .position-relative > .liri-ajax-text { width: 100%; }
+.input-group > .position-relative > .zentro-ajax-text { width: 100%; }
 
 /* clickable things that are <a> without href */
 a.pointer, .pointer { cursor: pointer; }

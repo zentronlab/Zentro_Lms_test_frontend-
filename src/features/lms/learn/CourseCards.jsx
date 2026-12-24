@@ -32,11 +32,11 @@ export default function CourseCards({ lessonsPath, classesPath, examsPath, empty
               </div>
             )}
             <div className="card-body d-flex flex-column">
-            <div className="d-flex justify-content-between align-items-start mb-1">
-              <span className="badge bg-primary">{c.code}</span>
-              {c.category && <span className="small text-muted">{c.category}</span>}
+            <div className="d-flex justify-content-between align-items-center mb-2">
+              <span className="ui-code">{c.code}</span>
+              {c.category && <span className="badge-status info">{c.category}</span>}
             </div>
-            <h5 className="fw-bold mt-1 mb-1">{c.title}</h5>
+            <h5 className="fw-semibold mt-1 mb-1" style={{ fontSize: "1.02rem", letterSpacing: "-0.01em" }}>{c.title}</h5>
             <div className="small text-muted mb-2">
               <i className="fas fa-chalkboard-user me-1" />
               {c.instructor ? (
@@ -45,17 +45,17 @@ export default function CourseCards({ lessonsPath, classesPath, examsPath, empty
                 ) : c.instructor
               ) : "Instructor to be announced"}
             </div>
-            {c.description && <p className="small mb-2" style={{ display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{c.description}</p>}
-            {c.start_date && <div className="small mb-2"><i className="far fa-calendar me-1" />{dmy(c.start_date)} - {dmy(c.end_date)}</div>}
-            <div className="d-flex gap-3 small text-muted mb-3">
+            {c.description && <p className="small text-muted mb-2" style={{ display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{c.description}</p>}
+            {c.start_date && <div className="small text-muted mb-2"><i className="far fa-calendar me-1" />{dmy(c.start_date)} &ndash; {dmy(c.end_date)}</div>}
+            <div className="d-flex gap-3 small text-muted mb-3 pt-2 border-top" style={{ borderColor: "var(--app-border)" }}>
               <span><i className="fas fa-book-open me-1" />{c.lessons} lessons</span>
               <span><i className="fas fa-video me-1" />{c.upcoming_classes} upcoming</span>
               <span><i className="fas fa-file-pen me-1" />{c.exams} exams</span>
             </div>
             <div className="mt-auto d-flex gap-2 flex-wrap">
-              {lessonsPath && can(PERM.LESSON.view) && <button type="button" className="btn btn-sm btn-primary" onClick={() => navigate(`${lessonsPath}?course=${c.id}`)}><i className="fas fa-book-open-reader" /> Lessons</button>}
-              {classesPath && can(PERM.LIVE_CLASS.view) && <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => navigate(`${classesPath}?course=${c.id}`)}><i className="fas fa-video" /> Classes</button>}
-              {examsPath && can(PERM.EXAM.view) && <button type="button" className="btn btn-sm btn-outline-secondary" onClick={() => navigate(`${examsPath}?course=${c.id}`)}><i className="fas fa-file-pen" /> Exams</button>}
+              {lessonsPath && can(PERM.LESSON.view) && <button type="button" className="btn btn-sm btn-primary" onClick={() => navigate(`${lessonsPath}?course=${c.id}`)}><i className="fas fa-book-open-reader me-1" />Lessons</button>}
+              {classesPath && can(PERM.LIVE_CLASS.view) && <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => navigate(`${classesPath}?course=${c.id}`)}><i className="fas fa-video me-1" />Classes</button>}
+              {examsPath && can(PERM.EXAM.view) && <button type="button" className="btn btn-sm btn-outline-secondary" onClick={() => navigate(`${examsPath}?course=${c.id}`)}><i className="fas fa-file-pen me-1" />Exams</button>}
             </div>
           </div></div>
         </div>

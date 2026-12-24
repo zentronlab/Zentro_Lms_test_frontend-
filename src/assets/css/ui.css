@@ -92,18 +92,18 @@
 .app-result-wrap.ui-result-wrap { padding: 0 !important; border-radius: var(--ui-radius); border-color: var(--ui-line); box-shadow: var(--ui-shadow); overflow: visible; }
 .lbs5_search_result_outer .app-result-wrap.ui-result-wrap { box-shadow: none; border: 0; }
 .ui-table-card { width: 100%; }
-.ui-table-head.liri-table-bar { padding: .9rem 1.15rem .75rem; gap: .75rem; flex-wrap: wrap; align-items: center; }
+.ui-table-head.zentro-table-bar { padding: .9rem 1.15rem .75rem; gap: .75rem; flex-wrap: wrap; align-items: center; }
 .ui-table-head .ui-table-title-wrap { flex: 1 1 220px !important; text-align: left !important; min-width: 0; order: 0 !important; }
 .ui-table-title { font-size: 1.02rem !important; font-weight: 700 !important; color: var(--app-text); text-align: left; }
 .ui-table-sub { font-size: .8rem; color: var(--app-text-muted); text-align: left; margin-top: .1rem; }
 .ui-table-tools { display: flex; align-items: center; gap: .4rem; margin-left: auto; flex-wrap: wrap; }
-.ui-table-tools .liri-table-qs { margin-right: 0; }
-.ui-table-tools .liri-table-qs .liri-qs-input { border-radius: var(--ui-radius-sm) !important; min-height: 34px; background: var(--ui-head-bg); border-color: transparent; }
-.ui-table-tools .liri-table-qs .liri-qs-input:focus { background: var(--app-surface); }
-.ui-table-tools .liri-cols { margin-right: 0; }
-.ui-table-tools .liri-cols-btn { border-radius: var(--ui-radius-sm) !important; min-height: 34px; border-color: var(--app-border) !important; color: var(--app-text) !important; background: var(--app-surface) !important; font-size: .82rem; }
-.ui-table-tools .liri-cols-btn:hover { background: var(--app-primary-soft) !important; color: var(--app-primary) !important; border-color: rgba(var(--app-primary-rgb), .5) !important; }
-@media (max-width: 575.98px) { .ui-table-tools { width: 100%; } .ui-table-tools .liri-table-qs { flex: 1 1 auto; } }
+.ui-table-tools .zentro-table-qs { margin-right: 0; }
+.ui-table-tools .zentro-table-qs .zentro-qs-input { border-radius: var(--ui-radius-sm) !important; min-height: 34px; background: var(--ui-head-bg); border-color: transparent; }
+.ui-table-tools .zentro-table-qs .zentro-qs-input:focus { background: var(--app-surface); }
+.ui-table-tools .zentro-cols { margin-right: 0; }
+.ui-table-tools .zentro-cols-btn { border-radius: var(--ui-radius-sm) !important; min-height: 34px; border-color: var(--app-border) !important; color: var(--app-text) !important; background: var(--app-surface) !important; font-size: .82rem; }
+.ui-table-tools .zentro-cols-btn:hover { background: var(--app-primary-soft) !important; color: var(--app-primary) !important; border-color: rgba(var(--app-primary-rgb), .5) !important; }
+@media (max-width: 575.98px) { .ui-table-tools { width: 100%; } .ui-table-tools .zentro-table-qs { flex: 1 1 auto; } }
 
 .ui-table-card > .table-responsive { border-radius: 0; border-top: 1px solid var(--ui-line); }
 @media screen {
@@ -114,22 +114,22 @@
     background: var(--ui-head-bg) !important; color: var(--ui-head-text) !important; font-size: .7rem !important; font-weight: 700 !important;
     text-transform: uppercase; letter-spacing: .06em; padding: .7rem .9rem !important; white-space: nowrap;
   }
-  table.table.ui-table > thead:first-child > tr.ui-thead > :is(td, th).liri-sort-th:hover { color: var(--app-primary) !important; filter: none; }
+  table.table.ui-table > thead:first-child > tr.ui-thead > :is(td, th).zentro-sort-th:hover { color: var(--app-primary) !important; filter: none; }
   table.table.ui-table > tbody > tr > td { padding: .75rem .9rem !important; font-size: .875rem; background: transparent; }
   table.table.ui-table > tbody > tr { transition: background .12s; }
   table.table.ui-table.table-hover > tbody > tr:hover > * { --bs-table-bg-state: var(--ui-row-hover); --bs-table-hover-bg: var(--ui-row-hover); background-color: var(--ui-row-hover) !important; }
   table.table.ui-table > thead:last-child:not(:first-child) > tr > td { background: var(--ui-head-bg) !important; font-weight: 700; padding: .65rem .9rem !important; border-top: 1px solid var(--ui-line) !important; }
   [data-app-density="compact"] table.table.ui-table > tbody > tr > td { padding: .6rem .85rem !important; font-size: .86rem; }
 }
-.ui-table .liri-sort-icon { opacity: .3; }
-.ui-table .liri-sort-icon.active { opacity: 1; color: var(--app-primary); }
+.ui-table .zentro-sort-icon { opacity: .3; }
+.ui-table .zentro-sort-icon.active { opacity: 1; color: var(--app-primary); }
 .ui-slno { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 .35rem; border-radius: 8px; background: var(--ui-head-bg); color: var(--app-text-muted); font-size: .76rem; font-weight: 600; }
 
 .ui-table-foot { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; padding: .7rem 1.15rem; border-top: 1px solid var(--ui-line); }
 .ui-table-range { font-size: .8rem; color: var(--app-text-muted); }
 .ui-table-range b { color: var(--app-text); font-weight: 600; }
 .ui-pager { display: flex; align-items: center; gap: .35rem; }
-.ui-pager .bootstrap-select.liri-page-select > .dropdown-toggle { border-radius: var(--ui-radius-sm) !important; min-height: 34px !important; }
+.ui-pager .bootstrap-select.zentro-page-select > .dropdown-toggle { border-radius: var(--ui-radius-sm) !important; min-height: 34px !important; }
 
 /* hand-written tables (roster, marks entry): own rounded border */
 @media screen {
@@ -139,7 +139,7 @@
 /* tables inside modals / cards (wrap=false) */
 .modal .ui-table-card, .card .ui-table-card { border: 1px solid var(--ui-line); border-radius: var(--ui-radius-sm); overflow: hidden; }
 .modal .ui-table-card > .table-responsive:first-child, .card .ui-table-card > .table-responsive:first-child { border-top: 0; }
-.modal .ui-table-head.liri-table-bar, .card .ui-table-head.liri-table-bar { padding: .6rem .8rem; }
+.modal .ui-table-head.zentro-table-bar, .card .ui-table-head.zentro-table-bar { padding: .6rem .8rem; }
 
 /* -----------------------------------------------------------------------------
  * 4. CELLS

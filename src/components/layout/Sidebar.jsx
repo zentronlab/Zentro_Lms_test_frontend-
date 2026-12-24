@@ -1,19 +1,21 @@
 /* =============================================================================
  * FILE    : src/components/layout/Sidebar.jsx
- * PURPOSE : Left menu (liri_skydash_create_menu_sidebar + hover fly-out of
- *           liri_layout_init). Only items the user may see are passed in.
- *   - group with 1 page = single link; 2+ pages = collapsible sub-menu
- *   - the current page's group is open + active
- *   - icons-only menu (desktop): the group title + sub-menu open as a fly-out on hover,
- *     placed with position:fixed next to the icon (style.css), closed after 180 ms
+ * PURPOSE : Grouped, collapsible left navigation sidebar with Lucide icons,
+ *           clear active indicators, and role-aware user footer.
  * ========================================================================== */
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ChevronRight, LogOut } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext.jsx";
+import { useAuth } from "../../context/AuthContext.jsx";
+import { initials } from "../../utils/format.js";
+import { ROLE_LABEL } from "../../utils/permissions.js";
+import NavIcon from "../common/NavIcon.jsx";
 
 export default function Sidebar({ menu, current, offcanvasOpen, onNavigate, onLogout }) {
   const navigate = useNavigate();
   const { sidebar } = useTheme();
+  const { user } = useAuth();
   const [openGroup, setOpenGroup] = useState(current?.mainId ?? null);
   const [hoverId, setHoverId] = useState(null);
   const timers = useRef({});
@@ -32,8 +34,8 @@ export default function Sidebar({ menu, current, offcanvasOpen, onNavigate, onLo
     const th = t ? t.offsetHeight : 0, ch = c ? c.offsetHeight : 0;
     const maxTop = window.innerHeight - th - ch - 8;
     if (top > maxTop) top = Math.max(8, maxTop);
-    if (t) Object.assign(t.style, { top: `${top}px`, left: `${sb.right}px` });
-    if (c) Object.assign(c.style, { top: `${top + th}px`, left: `${sb.right}px`, maxHeight: `${window.innerHeight - top - th - 8}px` });
+    if (t) Object.assign(t.style, { top: `${top}px`, left: `${sb.right + 4}px` });
+    if (c) Object.assign(c.style, { top: `${top + th + 2}px`, left: `${sb.right + 4}px`, maxHeight: `${window.innerHeight - top - th - 12}px` });
   };
   const enter = (gid, e) => {
     if (!flyout) return;
@@ -47,19 +49,26 @@ export default function Sidebar({ menu, current, offcanvasOpen, onNavigate, onLo
     timers.current[gid] = setTimeout(() => setHoverId((h) => (h === gid ? null : h)), 180);
   };
 
+  let lastSection = null;
+
   return (
-    <nav className={`sidebar sidebar-offcanvas d-print-none ${offcanvasOpen ? "active" : ""}`} id="sidebar" ref={sbRef}>
+    <nav className={`sidebar sidebar-offcanvas d-print-none ${offcanvasOpen ? "active" : ""}`} id="sidebar" ref={sbRef} aria-label="Main navigation">
       <ul className="nav" id="sidebar-nav" onScroll={() => setHoverId(null)}>
         {menu.map((g) => {
           const isCur = String(current?.mainId) === String(g.id);
           const hover = hoverId === g.id ? " hover-open" : "";
-          if (g.items.length > 1) {
+          const showSection = g.section && g.section !== lastSection;
+          if (g.section) lastSection = g.section;
+
+          const itemEl = g.items.length > 1 ? (() => {
             const open = String(openGroup) === String(g.id);
             return (
-              <li key={g.id} className={`nav-item sidebar_sub_active_class_divs_main${isCur ? " active" : ""}${hover}`} data-sidebarmainid={g.id}
+              <li className={`nav-item sidebar_sub_active_class_divs_main${isCur ? " active" : ""}${hover}`} data-sidebarmainid={g.id}
                 onMouseEnter={(e) => enter(g.id, e)} onMouseLeave={() => leave(g.id)}>
                 <a className="nav-link pointer" aria-expanded={open} onClick={() => setOpenGroup(open ? null : g.id)}>
-                  <i className={`menu-icon ${g.icon}`} /><span className="menu-title">{g.title}</span><i className="menu-arrow" />
+                  <span className="menu-icon"><NavIcon name={g.lucide} /></span>
+                  <span className="menu-title">{g.title}</span>
+                  <ChevronRight size={14} className="ds-menu-chevron" aria-hidden="true" />
                 </a>
                 <div className={`collapse sidebar_sub_active_collapse_divs${open || hover ? " show" : ""}`} data-sidebarmainid={g.id}>
                   <ul className="nav flex-column sub-menu">
@@ -73,21 +82,44 @@ export default function Sidebar({ menu, current, offcanvasOpen, onNavigate, onLo
                 </div>
               </li>
             );
-          }
-          const it = g.items[0];
-          return (
-            <li key={g.id} className={`nav-item sidebar_sub_active_class_divs_main${isCur ? " active" : ""}${hover}`} data-sidebarmainid={g.id}
+          })() : (
+            <li className={`nav-item sidebar_sub_active_class_divs_main${isCur ? " active" : ""}${hover}`} data-sidebarmainid={g.id}
               onMouseEnter={(e) => enter(g.id, e)} onMouseLeave={() => leave(g.id)}>
-              <a className="nav-link pointer" onClick={() => go(it.path)}>
-                <i className={`menu-icon ${g.icon}`} /><span className="menu-title">{g.title}</span>
+              <a className="nav-link pointer" onClick={() => go(g.items[0].path)}>
+                <span className="menu-icon"><NavIcon name={g.lucide} /></span>
+                <span className="menu-title">{g.title}</span>
               </a>
             </li>
           );
+
+          return (
+            <Fragment key={g.id}>
+              {showSection && <li className="ds-sidebar-section" role="presentation">{g.section}</li>}
+              {itemEl}
+            </Fragment>
+          );
         })}
       </ul>
-      <div className="sidebar-logout-wrap">
-        <button type="button" className="btn btn-sm btn-danger" onClick={onLogout}>
-          <i className="fa-solid fa-arrow-right-from-bracket" /> <span className="sidebar-left-logout-text">Logout</span>
+
+      <div className="ds-sidebar-foot">
+        {user && (
+          <div className="ds-sidebar-user">
+            <span className="app-avatar flex-shrink-0" style={{
+              width: 30, height: 30, borderRadius: 999, display: "grid", placeItems: "center",
+              background: "var(--app-primary-soft)", color: "var(--app-primary)", fontSize: "0.72rem", fontWeight: 700,
+              border: "1px solid var(--app-primary-border)",
+            }}>
+              {initials(user?.name)}
+            </span>
+            <div className="min-w-0 sidebar-user-details">
+              <div className="ds-sidebar-user-name">{user?.name}</div>
+              <div className="ds-sidebar-user-role">{user?.group || ROLE_LABEL[user?.role] || user?.role}</div>
+            </div>
+          </div>
+        )}
+        <button type="button" className="ds-sidebar-logout" onClick={onLogout} title="Sign out">
+          <LogOut size={16} strokeWidth={1.85} />
+          <span className="sidebar-left-logout-text">Sign out</span>
         </button>
       </div>
     </nav>

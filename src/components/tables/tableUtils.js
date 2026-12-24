@@ -1,6 +1,6 @@
 /* =============================================================================
  * FILE    : src/components/tables/tableUtils.js
- * PURPOSE : Helpers of DataTable (ported from liri_table_2.js):
+ * PURPOSE : Helpers of DataTable (ported from zentro_table_2.js):
  *   sortKey()       numbers ("1,234.50", "5 NOS"), dd/mm/yyyy [hh:mm] dates, text; empty last
  *   compareKeys()
  *   exportTableToExcel(tableEl, filename) - ExcelJS export: title + sub-title rows merged
@@ -35,7 +35,7 @@ export async function exportTableToExcel(elt, filename = "ExportAsXLSX") {
   const ws = wb.addWorksheet("Report");
   const skipMap = {};
   let r = 1;
-  const visibleCell = (c) => !c.classList.contains("d-print-none") && !c.classList.contains("liri-col-hidden");
+  const visibleCell = (c) => !c.classList.contains("d-print-none") && !c.classList.contains("zentro-col-hidden");
 
   let ncols = 0;
   elt.querySelectorAll("tr").forEach((row) => {

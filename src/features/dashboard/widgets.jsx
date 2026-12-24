@@ -1,11 +1,18 @@
 /* =============================================================================
  * FILE    : src/features/dashboard/widgets.jsx
- * PURPOSE : Building blocks of the role dashboards (src/pages/<role>/*Dashboard.jsx):
- *   useDashboard()   GET /api/dashboard (+ refresh every 60 s)
- *   <DashHead/> <KpiTile/> <Panel/> <ClassList/> <ExamList/> <ResultList/> <EnrollmentChart/>
+ * PURPOSE : Clean, education-focused building blocks shared by role dashboards.
+ *           Preserves GET /api/dashboard and 60s auto-refresh.
  * ========================================================================== */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  ArrowRight,
+  Calendar,
+  FileCheck2,
+  RefreshCw,
+  Video,
+  Award,
+} from "lucide-react";
 import { dashboardService } from "../../services/dashboardService.js";
 import { useAutoRefresh } from "../../hooks/useAutoRefresh.js";
 import ThemedChart from "../../components/charts/ThemedChart.jsx";
@@ -18,123 +25,239 @@ export function useDashboard() {
   const seq = useRef(0);
   const load = useCallback(async () => {
     const my = ++seq.current;
-    try { const r = await dashboardService.get(); if (my === seq.current) { setD(r.data); setError(""); } } catch (e) { if (my === seq.current) setError(e.message); }
+    try {
+      const r = await dashboardService.get();
+      if (my === seq.current) {
+        setD(r.data);
+        setError("");
+      }
+    } catch (e) {
+      if (my === seq.current) setError(e.message);
+    }
   }, []);
   useEffect(() => { load(); }, [load]);
   useAutoRefresh(load, 60);
   return { d, error, load };
 }
 
-export function DashHead({ title, d, load, error }) {
+export function DashHead({ title, subtitle, d, load, error, actions = null }) {
   return (
     <>
       <div className="app-page-head">
-        <h4>{title} <small className="text-muted fw-normal fs-6 ms-1">{d ? `updated ${d.updated}` : ""}</small></h4>
-        <button type="button" className="btn btn-sm btn-outline-secondary" onClick={load}><i className="fas fa-rotate" /><span className="d-none d-sm-inline"> Refresh</span></button>
+        <div className="min-w-0">
+          <h4>{title}</h4>
+          <div className="ui-page-sub">
+            {subtitle || "Academic overview and daily activity"}
+            {d?.updated ? <span className="ms-2 opacity-75">&middot; Updated {d.updated}</span> : null}
+          </div>
+        </div>
+        <div className="d-flex align-items-center gap-2 flex-wrap">
+          {actions}
+          <button type="button" className="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" onClick={load}>
+            <RefreshCw size={14} strokeWidth={1.9} />
+            <span className="d-none d-sm-inline">Refresh</span>
+          </button>
+        </div>
       </div>
       {error && <ErrorCard message={error} />}
     </>
   );
 }
 
-export function KpiTile({ icon, label, value, sub, cls = "", col = "col-6 col-xl-3", to }) {
+export function QuickActions({ items = [] }) {
+  const navigate = useNavigate();
+  if (!items.length) return null;
+  return (
+    <div className="ds-quick-strip mb-3">
+      {items.map((it) => {
+        const Icon = it.icon;
+        return (
+          <button
+            key={it.label}
+            type="button"
+            className="ds-quick-chip"
+            onClick={() => navigate(it.to)}
+          >
+            {Icon && <span className="ds-quick-chip-icon"><Icon size={15} strokeWidth={2} /></span>}
+            <span>{it.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export function KpiTile({ icon, lucideIcon: LucideIcon, label, value, sub, cls = "", col = "col-6 col-xl-3", to }) {
   const navigate = useNavigate();
   return (
     <div className={col}>
-      <div className={`kpi-tile ${cls} ${to ? "pointer" : ""}`} onClick={to ? () => navigate(to) : undefined} role={to ? "link" : undefined} tabIndex={to ? 0 : undefined} onKeyDown={to ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(to); } } : undefined}>
-        <div className="kpi-icon"><i className={`fas ${icon}`} /></div>
-        <div className="min-w-0">
-          <div className="kpi-label">{label}</div>
+      <div
+        className={`kpi-tile ${cls} ${to ? "pointer" : ""}`}
+        onClick={to ? () => navigate(to) : undefined}
+        role={to ? "link" : undefined}
+        tabIndex={to ? 0 : undefined}
+        onKeyDown={to ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(to); } } : undefined}
+      >
+        <div className="kpi-icon">
+          {LucideIcon ? <LucideIcon size={18} strokeWidth={1.85} /> : <i className={`fas ${icon}`} />}
+        </div>
+        <div className="min-w-0 flex-grow-1">
+          <div className="d-flex align-items-center justify-content-between gap-1">
+            <div className="kpi-label">{label}</div>
+            {to && <ArrowRight size={13} className="ds-kpi-arrow" aria-hidden="true" />}
+          </div>
           <div className="kpi-value">{value ?? "--"}</div>
-          <div className="kpi-sub">{sub ?? " "}</div>
+          {sub && <div className="kpi-sub">{sub}</div>}
         </div>
       </div>
     </div>
   );
 }
 
-export function Panel({ title, icon, col = "col-12 col-lg-6", children, to, toLabel = "View all" }) {
+export function Panel({ title, subtitle, icon, lucideIcon: LucideIcon, col = "col-12 col-lg-6", children, to, toLabel = "View all" }) {
   const navigate = useNavigate();
   return (
     <div className={col}>
-      <div className="card h-100"><div className="card-body">
-        <div className="card-title d-flex justify-content-between align-items-center">
-          <span>{icon && <i className={`${icon} me-1`} />}{title}</span>
-          {to && <button type="button" className="btn btn-link btn-sm p-0" onClick={() => navigate(to)}>{toLabel}</button>}
+      <div className="card h-100">
+        <div className="card-body d-flex flex-column">
+          <div className="card-title d-flex justify-content-between align-items-start gap-2">
+            <div className="min-w-0">
+              <div className="d-flex align-items-center gap-2">
+                {LucideIcon ? (
+                  <LucideIcon size={16} strokeWidth={1.9} style={{ color: "var(--app-primary)" }} />
+                ) : icon ? (
+                  <i className={icon} style={{ color: "var(--app-primary)" }} />
+                ) : null}
+                <span className="text-truncate">{title}</span>
+              </div>
+              {subtitle && <div className="text-muted fw-normal mt-1" style={{ fontSize: "0.75rem" }}>{subtitle}</div>}
+            </div>
+            {to && (
+              <button
+                type="button"
+                className="btn btn-link btn-sm p-0 text-decoration-none d-inline-flex align-items-center gap-1 flex-shrink-0"
+                style={{ fontSize: "0.78rem", fontWeight: 600 }}
+                onClick={() => navigate(to)}
+              >
+                {toLabel}
+                <ArrowRight size={13} />
+              </button>
+            )}
+          </div>
+          <div className="flex-grow-1">{children}</div>
         </div>
-        {children}
-      </div></div>
+      </div>
     </div>
   );
 }
 
-const Empty = ({ text }) => <div className="text-center text-muted py-4 small">{text}</div>;
+const Empty = ({ icon: Icon = Calendar, text }) => (
+  <div className="ds-empty-inline">
+    <Icon size={20} strokeWidth={1.6} className="opacity-50" />
+    <span>{text}</span>
+  </div>
+);
 
-export function ClassList({ rows, join = false, empty = "No upcoming classes." }) {
-  if (!rows?.length) return <Empty text={empty} />;
+export function ClassList({ rows, join = false, empty = "No upcoming classes scheduled." }) {
+  if (!rows?.length) return <Empty icon={Video} text={empty} />;
   return (
-    <ul className="list-unstyled mb-0">
+    <div>
       {rows.map((c) => (
-        <li key={c.id} className="d-flex justify-content-between align-items-center border-bottom py-2 gap-2">
-          <div className="min-w-0">
-            <div className="fw-semibold text-truncate">{c.title} {c.is_live && <span className="badge-status ok ms-1"><i className="fas fa-circle fa-beat me-1" />Live</span>}</div>
-            <div className="small text-muted">{c.course_code} · {fmtDateTime(c.start_at)} · {c.duration_min} min</div>
+        <div key={c.id} className="ds-list-row">
+          <div className="d-flex align-items-center gap-2 min-w-0">
+            <span className="ds-list-icon"><Video size={15} strokeWidth={1.85} /></span>
+            <div className="min-w-0">
+              <div className="fw-semibold text-truncate d-flex align-items-center gap-2" style={{ fontSize: "0.855rem" }}>
+                <span className="text-truncate">{c.title}</span>
+                {c.is_live && <span className="badge-status ok">Live</span>}
+              </div>
+              <div className="text-muted text-truncate" style={{ fontSize: "0.75rem" }}>
+                {c.course_code} &middot; {fmtDateTime(c.start_at)} &middot; {c.duration_min} min
+              </div>
+            </div>
           </div>
-          {join && <JoinButton cls={{ ...c, status: "Scheduled" }} />}
-        </li>
+          {join && <div className="flex-shrink-0"><JoinButton cls={{ ...c, status: "Scheduled" }} /></div>}
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }
 
-export function ExamList({ rows, empty = "No upcoming exams." }) {
-  if (!rows?.length) return <Empty text={empty} />;
+export function ExamList({ rows, empty = "No upcoming exams scheduled." }) {
+  if (!rows?.length) return <Empty icon={FileCheck2} text={empty} />;
   return (
-    <ul className="list-unstyled mb-0">
+    <div>
       {rows.map((x) => (
-        <li key={x.id} className="d-flex justify-content-between align-items-center border-bottom py-2 gap-2">
-          <div className="min-w-0">
-            <div className="fw-semibold text-truncate">{x.title}</div>
-            <div className="small text-muted">{x.course_code} · {fmtDateTime(x.start_at)} · {x.duration_min} min</div>
+        <div key={x.id} className="ds-list-row">
+          <div className="d-flex align-items-center gap-2 min-w-0">
+            <span className="ds-list-icon"><FileCheck2 size={15} strokeWidth={1.85} /></span>
+            <div className="min-w-0">
+              <div className="fw-semibold text-truncate" style={{ fontSize: "0.855rem" }}>{x.title}</div>
+              <div className="text-muted text-truncate" style={{ fontSize: "0.75rem" }}>
+                {x.course_code} &middot; {fmtDateTime(x.start_at)} &middot; {x.duration_min} min
+              </div>
+            </div>
           </div>
-          <Badge value={x.mode} />
-        </li>
+          <div className="flex-shrink-0"><Badge value={x.mode} /></div>
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }
 
-export function ResultList({ rows, showStudent = false, empty = "No results yet." }) {
-  if (!rows?.length) return <Empty text={empty} />;
+export function ResultList({ rows, showStudent = false, empty = "No results published yet." }) {
+  if (!rows?.length) return <Empty icon={Award} text={empty} />;
   return (
-    <ul className="list-unstyled mb-0">
+    <div>
       {rows.map((r, i) => (
-        <li key={`${r.exam_id}_${i}`} className="d-flex justify-content-between align-items-center border-bottom py-2 gap-2">
-          <div className="min-w-0">
-            <div className="fw-semibold text-truncate">{r.exam}</div>
-            <div className="small text-muted">{showStudent ? `${r.student} · ` : ""}{r.course_code}</div>
+        <div key={`${r.exam_id}_${i}`} className="ds-list-row">
+          <div className="d-flex align-items-center gap-2 min-w-0">
+            <span className="ds-list-icon"><Award size={15} strokeWidth={1.85} /></span>
+            <div className="min-w-0">
+              <div className="fw-semibold text-truncate" style={{ fontSize: "0.855rem" }}>{r.exam}</div>
+              <div className="text-muted text-truncate" style={{ fontSize: "0.75rem" }}>
+                {showStudent ? `${r.student} · ` : ""}{r.course_code}
+              </div>
+            </div>
           </div>
-          <div className="text-end text-nowrap">
-            <b>{r.marks}</b> / {r.total_marks}{" "}
+          <div className="text-end text-nowrap flex-shrink-0">
+            <span className="fw-semibold me-2" style={{ fontSize: "0.84rem", fontVariantNumeric: "tabular-nums" }}>
+              {r.marks} / {r.total_marks}
+            </span>
             {r.passed ? <Badge value="Completed">Pass</Badge> : <Badge value="Absent">Fail</Badge>}
           </div>
-        </li>
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }
 
 export function EnrollmentChart({ rows, id }) {
-  if (!rows?.length) return <Empty text="No courses yet." />;
+  if (!rows?.length) return <Empty icon={Calendar} text="No courses enrolled yet." />;
   return (
-    <div className="chart-box" aria-label="Bar chart of students per course">
+    <div className="chart-box" aria-label="Bar chart of students per course" style={{ minHeight: 220 }}>
       <ThemedChart id={id} height="100%" deps={[rows]} build={(c) => ({
         type: "bar",
-        data: { labels: rows.map((r) => r.code), datasets: [{ label: "Students", data: rows.map((r) => r.students), backgroundColor: c.series[0], borderRadius: 4, maxBarThickness: 36 }] },
+        data: {
+          labels: rows.map((r) => r.code),
+          datasets: [{
+            label: "Students",
+            data: rows.map((r) => r.students),
+            backgroundColor: c.series[0],
+            borderRadius: 6,
+            maxBarThickness: 34,
+          }],
+        },
         options: {
           maintainAspectRatio: false,
-          plugins: { legend: { display: false }, tooltip: { callbacks: { title: (x) => rows[x[0].dataIndex].title, label: (x) => `Students: ${x.parsed.y}` } } },
-          scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { precision: 0 } } },
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { title: (x) => rows[x[0].dataIndex].title, label: (x) => `Students: ${x.parsed.y}` } },
+          },
+          scales: {
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, ticks: { precision: 0 } },
+          },
         },
       })} />
     </div>

@@ -3,7 +3,7 @@
  * PURPOSE : Logged-in user + permissions for the whole app.
  *   - on start: GET /api/auth/me (the HTTP-only cookie decides) -> user or null
  *   - login(username, password, keep) / logout()
- *   - SESSION EXPIRY: api.js fires "liri:session-expired" on any 401 -> the user is
+ *   - SESSION EXPIRY: api.js fires "zentro:session-expired" on any 401 -> the user is
  *     cleared, the login page opens with the message, and after logging in again the
  *     user returns to the page they were on
  *   - can(ids) -> permission check used for menus, routes and buttons
