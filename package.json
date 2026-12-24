@@ -1,5 +1,5 @@
 {
-  "name": "liri-lms-frontend",
+  "name": "zentro-lms-frontend",
   "private": true,
   "version": "2.0.0",
   "description": "React + Vite frontend (SPA) for the LMS. One page folder per role. Talks to the Express API in ../backend.",
@@ -16,6 +16,7 @@
     "bootstrap": "5.3.3",
     "chart.js": "4.4.7",
     "exceljs": "4.4.0",
+    "lucide-react": "^1.96.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-router-dom": "6.28.0"

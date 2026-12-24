@@ -1,7 +1,7 @@
 /* =============================================================================
  * FILE    : src/hooks/useListQuery.js
  * PURPOSE : State for every "search form + result table" page - replaces
- *           liri_form lbs5_search(formId, page):
+ *           zentro_form lbs5_search(formId, page):
  *   const q = useListQuery(service.list, { search: "", status: "Active", items_per_page: 20 });
  *   q.filters / q.setFilter(name, value)   -> a changed filter searches again from page 1
  *   q.search(page)                          -> Refresh / pager (keeps filters)

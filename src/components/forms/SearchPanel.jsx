@@ -11,10 +11,12 @@
  * ========================================================================== */
 import { useEffect, useState } from "react";
 import { ITEMS_PER_PAGE_OPTIONS } from "../../config/appConfig.js";
+import { useInlinePanel } from "../../context/InlinePanelContext.jsx";
 import SelectPicker from "./SelectPicker.jsx";
 
 export function SearchPanel({ formId, filters, children, detail = null, onBack }) {
   const hide = detail ? " d-none" : "";
+  const inline = useInlinePanel();
   return (
     <div className="row">
       <div className="col-12 px-2" id={`search_form_div_${formId}`}>
@@ -23,6 +25,7 @@ export function SearchPanel({ formId, filters, children, detail = null, onBack }
             <div className={`lbs5_search_form_outer ui-toolbar col-12 d-print-none${hide}`}>
               <form className="row g-2 align-items-end" onSubmit={(e) => e.preventDefault()} noValidate>{filters}</form>
             </div>
+            <div ref={inline?.registerTableSlot} className={`col-12 px-0 ds-table-inline-slot d-print-none${hide}`} />
             <div className={`lbs5_search_result_outer ui-results col-12${hide}`}>
               {children}
             </div>

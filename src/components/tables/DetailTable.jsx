@@ -1,6 +1,6 @@
 /* =============================================================================
  * FILE    : src/components/tables/DetailTable.jsx
- * PURPOSE : liri_table type 1 - two-column label / value table (profile, detail views).
+ * PURPOSE : zentro_table type 1 - two-column label / value table (profile, detail views).
  *   <DetailTable title="My Profile" rows={[{ label: "Name", value: user.name }, ...]} />
  * ========================================================================== */
 export default function DetailTable({ title, titleClass = "h5 fw-bold col-12 text-center mt-2 mb-2", rows = [], tableClass = "table-sm table-bordered align-middle mb-0", labelClass = "w-p30" }) {

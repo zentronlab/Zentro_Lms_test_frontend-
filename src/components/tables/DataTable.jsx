@@ -1,6 +1,6 @@
 /* =============================================================================
  * FILE    : src/components/tables/DataTable.jsx
- * PURPOSE : React version of liri_table (create_bs_table type 2 / 3). Same markup and
+ * PURPOSE : React version of zentro_table (create_bs_table type 2 / 3). Same markup and
  *           classes, so style.css sections 8 + 22 apply unchanged.
  *
  *   Header     : [title / sub-title]  ....  [Filter rows | Columns | Excel | Refresh]
@@ -8,7 +8,7 @@
  *   Look       : modern card table (src/assets/css/ui.css "TABLES"); print keeps borders
  *   Sorting    : click a header (asc / desc); the Sl No column keeps 1, 2, 3 ...
  *   Quick filter: filters the rows on screen (auto when 6+ rows; quickSearch true/false)
- *   Columns    : show / hide / move columns, saved in cookie liri_cols_<key> (o:0.2.1|h:4)
+ *   Columns    : show / hide / move columns, saved in cookie zentro_cols_<key> (o:0.2.1|h:4)
  *   Totals     : type 3 - columns with `sum: true` get a SUM row of the visible rows
  *   Excel      : "Download as excel" (ExcelJS) - title + sub-title rows, visible rows only
  *   Print      : columns with noPrint (Action) are left out of print and Excel
@@ -49,7 +49,7 @@ export default function DataTable({
   const [qs, setQs] = useState("");
   const n = columns.length;
   const defaultOrder = useMemo(() => columns.map((_, i) => i), [columns]);
-  const cookieName = useMemo(() => "liri_cols_" + String(columnsKey || `${window.location.pathname}_${id || "table"}`).replace(/[^A-Za-z0-9_-]/g, "_"), [columnsKey, id]);
+  const cookieName = useMemo(() => "zentro_cols_" + String(columnsKey || `${window.location.pathname}_${id || "table"}`).replace(/[^A-Za-z0-9_-]/g, "_"), [columnsKey, id]);
 
   /* saved column layout (ignored when the column count changed) */
   const [layout, setLayout] = useState(() => {
@@ -127,7 +127,7 @@ export default function DataTable({
   /* a saved layout for a different column count (columns changed) falls back to the default */
   const order = layout.order.length === n && layout.order.every((ci) => columns[ci]) ? layout.order : defaultOrder;
   const ordered = order.map((ci) => ({ c: columns[ci], ci }));
-  const hiddenCls = (ci) => (layout.hidden.includes(ci) ? " liri-col-hidden" : "");
+  const hiddenCls = (ci) => (layout.hidden.includes(ci) ? " zentro-col-hidden" : "");
   const printCls = (c) => (c.noPrint ? " d-print-none" : "");
   const tdCls = (c, r) => (typeof c.tdClass === "function" ? c.tdClass(r) : c.tdClass || "");
 
@@ -150,20 +150,20 @@ export default function DataTable({
 
   /* header: [title / sub-title]  ............  [filter rows] [columns] [excel] [refresh] */
   const head = hasHead && (
-    <div className={`liri-table-bar ui-table-head ${title ? "has-title" : ""}`}>
+    <div className={`zentro-table-bar ui-table-head ${title ? "has-title" : ""}`}>
       {(title || titleSub) && (
-        <div className="liri-table-bar-title ui-table-title-wrap">
-          {title && <div className="liri-table-title ui-table-title">{title}</div>}
-          {titleSub && <div className="liri-table-subtitle ui-table-sub">{titleSub}</div>}
+        <div className="zentro-table-bar-title ui-table-title-wrap">
+          {title && <div className="zentro-table-title ui-table-title">{title}</div>}
+          {titleSub && <div className="zentro-table-subtitle ui-table-sub">{titleSub}</div>}
         </div>
       )}
-      <div className="liri-table-bar-right ui-table-tools d-print-none">
+      <div className="zentro-table-bar-right ui-table-tools d-print-none">
         {showQs && (
-          <div className="liri-table-qs">
+          <div className="zentro-table-qs">
             <i className="fas fa-magnifying-glass" />
-            <input type="search" className="liri-qs-input" placeholder="Filter rows..." aria-label="Filter rows" autoComplete="off"
+            <input type="search" className="zentro-qs-input" placeholder="Filter rows..." aria-label="Filter rows" autoComplete="off"
               value={qs} onChange={(e) => setQs(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") setQs(""); }} />
-            <span className="liri-qs-count">{qs.trim() ? `${view.length} / ${rows.length}` : ""}</span>
+            <span className="zentro-qs-count">{qs.trim() ? `${view.length} / ${rows.length}` : ""}</span>
           </div>
         )}
         {columnsChooser && <ColumnsChooser columns={columns} layout={layout} onChange={saveLayout} defaultOrder={defaultOrder} />}
@@ -185,7 +185,7 @@ export default function DataTable({
       <div className="ui-table-range">{range}</div>
       {pages > 1 && (
         <div className="ui-pager d-print-none">
-          <SelectPicker className="liri-page-select" buttonClass="btn-outline-secondary" value={String(pagination.page)}
+          <SelectPicker className="zentro-page-select" buttonClass="btn-outline-secondary" value={String(pagination.page)}
             options={pageOptions} onChange={(v) => onPage?.(Number(v))} />
           <button type="button" className="ui-tool-btn" title="Previous page" disabled={pagination.page <= 1} onClick={() => onPage?.(pagination.page - 1)}>
             <i className="fas fa-chevron-left" />
@@ -201,8 +201,8 @@ export default function DataTable({
   const table = (
     <div className="ui-table-card">
       {head}
-      <div className={`table-responsive ${sticky ? "liri-sticky-wrap" : ""}`}>
-        <table ref={tableRef} id={id} className={`table ui-table ${tableClass} ${sticky ? "liri-sticky" : ""}`}
+      <div className={`table-responsive ${sticky ? "zentro-sticky-wrap" : ""}`}>
+        <table ref={tableRef} id={id} className={`table ui-table ${tableClass} ${sticky ? "zentro-sticky" : ""}`}
           data-export-title={title} data-export-subtitle={subText}>
           <thead>
             <tr className={`ui-thead ${headClass}`}>
@@ -210,10 +210,10 @@ export default function DataTable({
                 const s = canSort(c);
                 const dir = sort.col === ci ? sort.dir : null;
                 return (
-                  <td key={ci} className={`${c.thClass || ""}${printCls(c)}${hiddenCls(ci)}${s ? " liri-sort-th" : ""}`}
+                  <td key={ci} className={`${c.thClass || ""}${printCls(c)}${hiddenCls(ci)}${s ? " zentro-sort-th" : ""}`}
                     onClick={s ? () => clickSort(ci) : undefined} data-sort-dir={dir || undefined}>
                     {c.label}
-                    {s && <i className={`fas ${dir === "asc" ? "fa-sort-up" : dir === "desc" ? "fa-sort-down" : "fa-sort"} liri-sort-icon ${dir ? "active" : ""}`} aria-hidden="true" />}
+                    {s && <i className={`fas ${dir === "asc" ? "fa-sort-up" : dir === "desc" ? "fa-sort-down" : "fa-sort"} zentro-sort-icon ${dir ? "active" : ""}`} aria-hidden="true" />}
                   </td>
                 );
               })}
@@ -246,7 +246,7 @@ export default function DataTable({
           </tbody>
           {sumCols.length > 0 && rows.length > 0 && (
             <thead>
-              <tr className="liri-total-sum">
+              <tr className="zentro-total-sum">
                 {ordered.map(({ c, ci }) => (
                   <td key={ci} className={`text-end${printCls(c)}${hiddenCls(ci)}`}>
                     {c.sum ? (c.formatSum ? c.formatSum(sums[ci]) : sums[ci]) : (ci === (slnoCol >= 0 ? slnoCol : 0) && c.totalLabel !== false ? (c.totalLabel || "") : "")}
@@ -286,30 +286,30 @@ function ColumnsChooser({ columns, layout, onChange, defaultOrder }) {
   };
   const label = (c, ci) => (typeof c.label === "string" && c.label ? c.label : c.chooserLabel || `Column ${ci + 1}`);
   return (
-    <div className="liri-cols d-print-none" ref={ref}>
-      <button type="button" className="btn btn-outline-secondary btn-sm liri-cols-btn" title="Show / hide / move columns" onClick={() => setOpen((o) => !o)}>
+    <div className="zentro-cols d-print-none" ref={ref}>
+      <button type="button" className="btn btn-outline-secondary btn-sm zentro-cols-btn" title="Show / hide / move columns" onClick={() => setOpen((o) => !o)}>
         <i className="fas fa-table-columns" /><span className="d-none d-md-inline"> Columns</span>
       </button>
       {open && (
-        <div className="liri-cols-panel">
-          <div className="liri-cols-head">Columns</div>
-          <div className="liri-cols-list">
+        <div className="zentro-cols-panel">
+          <div className="zentro-cols-head">Columns</div>
+          <div className="zentro-cols-list">
             {layout.order.map((ci, pos) => (
-              <div className="liri-cols-item" key={ci}>
+              <div className="zentro-cols-item" key={ci}>
                 <label>
-                  <input type="checkbox" className="form-check-input liri-cols-chk" checked={!layout.hidden.includes(ci)} onChange={() => toggle(ci)} />
+                  <input type="checkbox" className="form-check-input zentro-cols-chk" checked={!layout.hidden.includes(ci)} onChange={() => toggle(ci)} />
                   <span>{label(columns[ci], ci)}</span>
                 </label>
-                <span className="liri-cols-move">
+                <span className="zentro-cols-move">
                   <button type="button" title="Move left" disabled={pos === 0} onClick={() => move(pos, -1)}><i className="fas fa-arrow-up" /></button>
                   <button type="button" title="Move right" disabled={pos === layout.order.length - 1} onClick={() => move(pos, 1)}><i className="fas fa-arrow-down" /></button>
                 </span>
               </div>
             ))}
           </div>
-          <div className="liri-cols-foot">
-            <button type="button" className="btn btn-sm btn-outline-danger liri-cols-reset" onClick={() => onChange({ order: defaultOrder, hidden: [] })}><i className="fas fa-rotate-left" /> Reset</button>
-            <button type="button" className="btn btn-sm btn-primary liri-cols-close" onClick={() => setOpen(false)}>Done</button>
+          <div className="zentro-cols-foot">
+            <button type="button" className="btn btn-sm btn-outline-danger zentro-cols-reset" onClick={() => onChange({ order: defaultOrder, hidden: [] })}><i className="fas fa-rotate-left" /> Reset</button>
+            <button type="button" className="btn btn-sm btn-primary zentro-cols-close" onClick={() => setOpen(false)}>Done</button>
           </div>
         </div>
       )}

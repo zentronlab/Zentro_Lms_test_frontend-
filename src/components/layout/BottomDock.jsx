@@ -5,9 +5,11 @@
  * ========================================================================== */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { LayoutGrid, X, ChevronDown, Check, SunMoon, SlidersHorizontal, LogOut } from "lucide-react";
 import { DOCK_MAX_ITEMS } from "../../routes/menuConfig.js";
 import { useTheme } from "../../context/ThemeContext.jsx";
 import AccentSwatches from "./AccentSwatches.jsx";
+import NavIcon from "../common/NavIcon.jsx";
 
 const DOCK_MAX_WIDTH = 1199.98;
 
@@ -64,21 +66,21 @@ export default function BottomDock({ menu, current, onLogout }) {
 
   return (
     <>
-      <nav id="liri_app_dock" className="app-dock d-print-none" aria-label="Main menu" ref={dockRef}>
+      <nav id="zentro_app_dock" className="app-dock d-print-none" aria-label="Main menu" ref={dockRef}>
         {docked.map((g) => (
           <button key={g.id} type="button" ref={(el) => { btnRefs.current[String(g.id)] = el; }}
             className={`app-dock-btn${activeKey === String(g.id) ? " active" : ""}${openFor === String(g.id) ? " open" : ""}`}
             data-dock-main={g.id} onClick={() => tap(g)}>
-            <i className={g.icon} /><span>{g.dockLabel || g.title}</span>
+            <NavIcon name={g.lucide} size={18} strokeWidth={1.9} /><span>{g.dockLabel || g.title}</span>
           </button>
         ))}
         <button type="button" ref={(el) => { btnRefs.current.more = el; }}
           className={`app-dock-btn${activeKey === "more" ? " active" : ""}${openFor === "more" ? " open" : ""}`}
           data-dock-main="more" onClick={() => setOpenFor((o) => (o === "more" ? null : "more"))}>
-          <i className="fas fa-grip" /><span>More</span>
+          <LayoutGrid size={18} strokeWidth={1.9} /><span>More</span>
         </button>
       </nav>
-      <div id="liri_app_dock_pop" ref={popRef} role="menu"
+      <div id="zentro_app_dock_pop" ref={popRef} role="menu"
         className={`app-dock-pop d-print-none${openFor ? " show" : ""}${openFor === "more" ? " app-dock-pop-wide" : ""}`}
         style={{ left: pos.left, bottom: pos.bottom, "--arrow-x": `${pos.arrow}px` }}>
         {openFor && (
@@ -86,7 +88,7 @@ export default function BottomDock({ menu, current, onLogout }) {
             {openFor === "more" && (
               <div className="app-dock-more-head">
                 <div><strong>Explore menu</strong><small>Tap a section to view its pages</small></div>
-                <button type="button" aria-label="Close menu" onClick={close}><i className="fas fa-xmark" /></button>
+                <button type="button" aria-label="Close menu" onClick={close}><X size={18} /></button>
               </div>
             )}
             {group && (
@@ -94,7 +96,7 @@ export default function BottomDock({ menu, current, onLogout }) {
                 <div className="app-dock-pop-title">{group.title}</div>
                 {group.items.map((it) => (
                   <a key={it.id} className={`app-dock-pop-item${isOn(group, it) ? " active" : ""}`} role="menuitem" onClick={() => go(it.path)}>
-                    <span>{it.title}</span>{isOn(group, it) && <i className="fas fa-check" />}
+                    <span>{it.title}</span>{isOn(group, it) && <Check size={15} />}
                   </a>
                 ))}
               </>
@@ -108,14 +110,14 @@ export default function BottomDock({ menu, current, onLogout }) {
                     <section className={`app-dock-more-section${expanded ? " expanded" : ""}`} key={g.id}>
                       <button type="button" className={`app-dock-more-trigger${containsCurrent ? " active" : ""}`}
                         aria-expanded={expanded} onClick={() => setExpandedMoreGroup((id) => id === String(g.id) ? null : String(g.id))}>
-                        <span className="app-dock-more-trigger-label"><i className={g.icon} /><strong>{g.title}</strong></span>
-                        <i className={`fas fa-chevron-down app-dock-more-chevron${expanded ? " rotated" : ""}`} />
+                        <span className="app-dock-more-trigger-label"><NavIcon name={g.lucide} size={17} /><strong>{g.title}</strong></span>
+                        <ChevronDown size={16} className={`app-dock-more-chevron${expanded ? " rotated" : ""}`} />
                       </button>
                       {expanded && (
                         <div className="app-dock-more-grid">
                           {g.items.map((it) => (
                             <a key={it.id} className={`app-dock-pop-item${isOn(g, it) ? " active" : ""}`} role="menuitem" onClick={() => go(it.path)}>
-                              <span>{it.title}</span>{isOn(g, it) && <i className="fas fa-check" />}
+                              <span>{it.title}</span>{isOn(g, it) && <Check size={14} />}
                             </a>
                           ))}
                         </div>
@@ -127,9 +129,9 @@ export default function BottomDock({ menu, current, onLogout }) {
                 <AccentSwatches />
                 <div className="app-dock-pop-title">Display</div>
                 <div className="app-dock-pop-grid">
-                  <a className="app-dock-pop-tile" onClick={() => { theme.toggleTheme(); close(); }}><i className="fas fa-circle-half-stroke" /><span>Theme</span></a>
-                  <a className="app-dock-pop-tile" onClick={() => { theme.toggleDensity(); close(); }}><i className="fas fa-table-cells" /><span>Density</span></a>
-                  <a className="app-dock-pop-tile text-danger" onClick={() => { close(); onLogout(); }}><i className="fas fa-arrow-right-from-bracket" /><span>Logout</span></a>
+                  <a className="app-dock-pop-tile" onClick={() => { theme.toggleTheme(); close(); }}><SunMoon size={18} /><span>Theme</span></a>
+                  <a className="app-dock-pop-tile" onClick={() => { theme.toggleDensity(); close(); }}><SlidersHorizontal size={18} /><span>Density</span></a>
+                  <a className="app-dock-pop-tile text-danger" onClick={() => { close(); onLogout(); }}><LogOut size={18} /><span>Sign out</span></a>
                 </div>
               </>
             )}

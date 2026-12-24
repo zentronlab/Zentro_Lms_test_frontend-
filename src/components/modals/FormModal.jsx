@@ -48,34 +48,37 @@ export default function FormModal({
   };
 
   const closeBtn = (
-    <button type="button" className="btn btn-sm btn-secondary me-2 w-140p" onClick={onClose}><i className="fas fa-times" /> Close</button>
+    <button type="button" className="btn btn-sm btn-outline-secondary px-3" onClick={onClose}><i className="fas fa-times me-1" />Close</button>
   );
 
   return (
     <Modal show={show} onClose={onClose} title={title} dialogClass={dialogClass}>
       {loadError ? (
-        <div className="row">
-          <div className="col-12 mb-2"><div className="alert alert-danger"><div className="col-12">{loadError}</div></div></div>
-          <div className="col-12 mb-2 text-center pt-2">{closeBtn}</div>
+        <div className="d-flex flex-column gap-2">
+          <div className="alert alert-danger mb-0">{loadError}</div>
+          <div className="d-flex justify-content-end pt-2">{closeBtn}</div>
         </div>
       ) : loading ? (
-        <div className="m-4 p-4 text-center"><i className="fa-solid fa-circle-notch fa-spin" /> Loading...</div>
+        <div className="py-4 text-center text-muted"><i className="fa-solid fa-circle-notch fa-spin me-2" />Loading...</div>
       ) : result?.ok ? (
-        <div>
-          <div className="col-12 alert alert-success my-2">{result.message}</div>
-          <div className="text-center pt-2">{closeBtn}</div>
+        <div className="d-flex flex-column gap-2">
+          <div className="alert alert-success mb-0">{result.message}</div>
+          <div className="d-flex justify-content-end pt-2">{closeBtn}</div>
         </div>
       ) : (
         <form ref={formRef} className={`${formClass} lbs5-needs-validation ${validated ? "was-validated" : ""}`} noValidate onSubmit={submit}>
-          {result && !result.ok && <div className="col-12"><div className="alert alert-danger py-2 mb-2">{result.message}</div></div>}
+          {result && !result.ok && <div className="col-12"><div className="alert alert-danger py-2 mb-3">{result.message}</div></div>}
           {children}
-          <div className="col-12 mb-2 text-center pt-2">
+          <div className="col-12 ds-form-actions d-flex justify-content-end align-items-center gap-2 pt-3 mt-2 border-top">
+            <button className="btn btn-sm btn-outline-secondary px-3" type="button" onClick={onClose}>
+              {cancelLabel}
+            </button>
             {!hideSubmit && (
-              <button className={`btn btn-sm ${submitClass} me-2 w-140p`} type="submit" disabled={saving}>
-                {saving ? <i className="fas fa-circle-notch fa-spin" /> : <i className={submitIcon} />} {submitLabel}
+              <button className={`btn btn-sm ${submitClass} px-3`} type="submit" disabled={saving}>
+                {saving ? <i className="fas fa-circle-notch fa-spin me-1" /> : <i className={`${submitIcon} me-1`} />}
+                {submitLabel}
               </button>
             )}
-            <button className="btn btn-sm btn-secondary me-2 w-140p" type="button" onClick={onClose}><i className="fas fa-times" /> {cancelLabel}</button>
           </div>
         </form>
       )}
@@ -83,7 +86,7 @@ export default function FormModal({
   );
 }
 
-/* one modal form row: [label (w-120p) | control]  - the liri_form "input-group" row */
+/* one modal form row: [label (w-120p) | control]  - the zentro_form "input-group" row */
 export function FormField({ label, required = false, children, className = "col-12 mb-2", labelClass = "w-120p", groupClass = "input-group input-group-sm" }) {
   return (
     <div className={className}>

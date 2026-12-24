@@ -2,7 +2,7 @@
  * FILE    : src/utils/format.js  - number / date formatting (same output as the monolith)
  * ========================================================================== */
 
-/* 1234567.5 -> "12,34,567.50" (en-IN grouping) - liri_num / functions.number_format */
+/* 1234567.5 -> "12,34,567.50" (en-IN grouping) - zentro_num / functions.number_format */
 export const num = (v, decimals = 0) =>
   Number(v || 0).toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
@@ -14,7 +14,7 @@ export const dmy = (iso) => {
   return `${m[3]}/${m[2]}/${m[1]}` + (m[4] ? ` ${m[4]}:${m[5]}` : "");
 };
 
-/* "Showing 21-40 of 114" (liri_table range text) */
+/* "Showing 21-40 of 114" (zentro_table range text) */
 export const rangeText = (pagination) => {
   if (!pagination) return "";
   const { page, limit, total } = pagination;

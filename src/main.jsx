@@ -9,6 +9,7 @@ import "./assets/css/skydash.css";
 import "./assets/css/style.css";
 import "./assets/css/ui.css";
 import "./assets/css/app.css";
+import "./assets/css/design-system.css";
 import App from "./App.jsx";
 
 ReactDOM.createRoot(document.getElementById("root")).render(

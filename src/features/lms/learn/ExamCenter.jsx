@@ -70,7 +70,7 @@ export default function ExamCenter({ mode = "student" }) {
               </div>
             </>
           )}
-          <div className="card"><div className="ui-table-card"><div className="ui-table-head liri-table-bar has-title"><div className="ui-table-title-wrap"><div className="ui-table-title">All exams</div><div className="ui-table-sub">{others.length} exam{others.length === 1 ? "" : "s"}</div></div></div>
+          <div className="card"><div className="ui-table-card"><div className="ui-table-head zentro-table-bar has-title"><div className="ui-table-title-wrap"><div className="ui-table-title">All exams</div><div className="ui-table-sub">{others.length} exam{others.length === 1 ? "" : "s"}</div></div></div>
           <div className="table-responsive">
             <table className="table ui-table table-hover align-middle mb-0">
               <thead><tr className="ui-thead">

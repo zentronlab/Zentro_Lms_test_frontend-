@@ -5,6 +5,7 @@
  * ========================================================================== */
 
 // ;;
+import { GraduationCap, Moon, Sun } from "lucide-react";
 import { appConfig } from "../config/appConfig.js";
 import { useTheme } from "../context/ThemeContext.jsx";
 
@@ -20,7 +21,7 @@ export default function AuthLayout({ children }) {
               <div className="auth-shell">
                 <div className="auth-mobile-hero d-lg-none" style={{ backgroundImage: `url('${appConfig.APP_LOGIN_BG}')` }}>
                   <div className="auth-mobile-hero-body">
-                    <span className="auth-mobile-pill"><i className="fas fa-graduation-cap me-1" />{appConfig.APP_NAME}</span>
+                    <span className="auth-mobile-pill d-inline-flex align-items-center gap-1"><GraduationCap size={14} />{appConfig.APP_NAME}</span>
                     {appConfig.LOGIN_HERO_TITLE && <h5>{appConfig.LOGIN_HERO_TITLE}</h5>}
                     {appConfig.LOGIN_HERO_TAGS.length > 0 && (
                       <div className="login-hero-tags">
@@ -31,10 +32,10 @@ export default function AuthLayout({ children }) {
                 </div>
 
                 <div className="auth-card">
-                  <div className="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom auth-card-head">
+                  <div className="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom auth-card-head">
                     <div className="brand-logo mb-0"><img src={appConfig.APP_LOGO_WIDE} alt={appConfig.APP_NAME} /></div>
                     <button type="button" className="app-topbar-btn" onClick={toggleTheme} title="Switch light / dark theme">
-                      <i className={`liri-theme-icon fas ${theme === "dark" ? "fa-sun" : "fa-moon"}`} />
+                      {theme === "dark" ? <Sun size={17} strokeWidth={1.85} /> : <Moon size={17} strokeWidth={1.85} />}
                     </button>
                   </div>
                   {children}

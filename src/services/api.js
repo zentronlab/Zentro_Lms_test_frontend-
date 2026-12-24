@@ -4,15 +4,15 @@
  *   - withCredentials: the session is an HTTP-only cookie set by the API
  *   - every response is { success, message, data, pagination?, meta? }; helpers
  *     below return that body, errors are thrown as Error with .message from the API
- *   - SESSION EXPIRY: a 401 on any call except login / me fires "liri:session-expired"
+ *   - SESSION EXPIRY: a 401 on any call except login / me fires "zentro:session-expired"
  *     (AuthContext logs the user out locally and shows the login page with a message)
  * ========================================================================== */
 import axios from "axios";
 import { appConfig } from "../config/appConfig.js";
 import { authTokenClear, authTokenGet } from "../utils/storage.js";
 
-export const SESSION_EXPIRED_EVENT = "liri:session-expired";
-export const NOTIFICATIONS_REFRESH_EVENT = "liri:notifications-refresh";
+export const SESSION_EXPIRED_EVENT = "zentro:session-expired";
+export const NOTIFICATIONS_REFRESH_EVENT = "zentro:notifications-refresh";
 
 const api = axios.create({
   baseURL: appConfig.API_BASE_URL,

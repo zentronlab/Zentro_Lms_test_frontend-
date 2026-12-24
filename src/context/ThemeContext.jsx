@@ -1,7 +1,7 @@
 /* =============================================================================
  * FILE    : src/context\ThemeContext.jsx
  * PURPOSE : The "look": light / dark theme, accent colour, density and the
- *           collapsed (icons-only) menu. Replaces section 1 of liri_app.js.
+ *           collapsed (icons-only) menu. Replaces section 1 of zentro_app.js.
  *   - applied on <html data-bs-theme / data-app-accent / data-app-density> and
  *     <body class="sidebar-icon-only"> so static style.css works unchanged
  *   - remembered in this browser (localStorage, same keys as before) AND saved to the
@@ -44,7 +44,7 @@ const initial = () => {
   const theme = html.getAttribute("data-bs-theme") === "dark" ? "dark" : "light";
   const accent = ACCENT_KEYS.includes(html.getAttribute("data-app-accent")) ? html.getAttribute("data-app-accent") : (appConfig.ACCENT_DEFAULT || "blue");
   const density = html.getAttribute("data-app-density") === "comfortable" ? "comfortable" : "compact";
-  const sidebar = lsGet("liri_sidebar_icon_only") === "1" && window.innerWidth >= 992 ? "icons" : "full";
+  const sidebar = lsGet("zentro_sidebar_icon_only") === "1" && window.innerWidth >= 992 ? "icons" : "full";
   return { theme, accent, density, sidebar };
 };
 
@@ -62,8 +62,8 @@ export function ThemeProvider({ children }) {
     if (look.accent === "blue") html.removeAttribute("data-app-accent"); else html.setAttribute("data-app-accent", look.accent);
     html.setAttribute("data-app-density", look.density);
     document.body.classList.toggle("sidebar-icon-only", look.sidebar === "icons");
-    lsSet("liri_theme", look.theme); lsSet("liri_accent", look.accent); lsSet("liri_density", look.density);
-    lsSet("liri_sidebar_icon_only", look.sidebar === "icons" ? "1" : "0");
+    lsSet("zentro_theme", look.theme); lsSet("zentro_accent", look.accent); lsSet("zentro_density", look.density);
+    lsSet("zentro_sidebar_icon_only", look.sidebar === "icons" ? "1" : "0");
     setVersion((v) => v + 1);
   }, [look]);
 
