@@ -65,17 +65,18 @@ export default function Sidebar({ menu, current, offcanvasOpen, onNavigate, onLo
             return (
               <li className={`nav-item sidebar_sub_active_class_divs_main${isCur ? " active" : ""}${hover}`} data-sidebarmainid={g.id}
                 onMouseEnter={(e) => enter(g.id, e)} onMouseLeave={() => leave(g.id)}>
-                <a className="nav-link pointer" aria-expanded={open} onClick={() => setOpenGroup(open ? null : g.id)}>
+                <button type="button" className="nav-link pointer w-100 text-start border-0 bg-transparent" aria-expanded={open}
+                  onClick={() => setOpenGroup(open ? null : g.id)}>
                   <span className="menu-icon"><NavIcon name={g.lucide} /></span>
                   <span className="menu-title">{g.title}</span>
                   <ChevronRight size={14} className="ds-menu-chevron" aria-hidden="true" />
-                </a>
+                </button>
                 <div className={`collapse sidebar_sub_active_collapse_divs${open || hover ? " show" : ""}`} data-sidebarmainid={g.id}>
                   <ul className="nav flex-column sub-menu">
                     {g.items.map((it) => (
                       <li key={it.id} className="nav-item">
-                        <a className={`nav-link sidebar_sub_active_class_divs pointer${isCur && String(current?.subId) === String(it.id) ? " active" : ""}`}
-                          data-sidebarmainid={g.id} data-sidebarsubid={it.id} onClick={() => go(it.path)}>{it.title}</a>
+                        <button type="button" className={`nav-link sidebar_sub_active_class_divs pointer w-100 text-start border-0 bg-transparent${isCur && String(current?.subId) === String(it.id) ? " active" : ""}`}
+                          data-sidebarmainid={g.id} data-sidebarsubid={it.id} onClick={() => go(it.path)}>{it.title}</button>
                       </li>
                     ))}
                   </ul>
@@ -85,10 +86,10 @@ export default function Sidebar({ menu, current, offcanvasOpen, onNavigate, onLo
           })() : (
             <li className={`nav-item sidebar_sub_active_class_divs_main${isCur ? " active" : ""}${hover}`} data-sidebarmainid={g.id}
               onMouseEnter={(e) => enter(g.id, e)} onMouseLeave={() => leave(g.id)}>
-              <a className="nav-link pointer" onClick={() => go(g.items[0].path)}>
+              <button type="button" className="nav-link pointer w-100 text-start border-0 bg-transparent" onClick={() => go(g.items[0].path)}>
                 <span className="menu-icon"><NavIcon name={g.lucide} /></span>
                 <span className="menu-title">{g.title}</span>
-              </a>
+              </button>
             </li>
           );
 
