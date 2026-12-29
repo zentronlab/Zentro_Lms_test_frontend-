@@ -120,6 +120,18 @@ export default function ClassSchedule({ allowJoin = true }) {
           <span>Course</span>
           <SelectPicker className="form-select form-select-sm" value={courseId} options={courses} onChange={(value) => setParams(value ? { course: value } : {})} />
         </label>
+        {when === "upcoming" && (
+          <label className="lms-live-course-filter">
+            <span>Choose date</span>
+            <input
+              type="date"
+              className="form-control form-control-sm"
+              value={selectedDate}
+              onChange={(event) => { setSelectedDate(event.target.value); setShowAll(false); }}
+              aria-label="Choose a class date"
+            />
+          </label>
+        )}
       </div>
 
       {when === "upcoming" && (
@@ -172,7 +184,7 @@ export default function ClassSchedule({ allowJoin = true }) {
             </div>
             {upcomingRows.length === 0 ? (
               <EmptyCard icon={when === "upcoming" ? "far fa-calendar-check" : "fas fa-clock-rotate-left"}
-                text={when === "upcoming" ? (showAll ? "No upcoming classes scheduled." : `No classes scheduled for ${selectedDay?.day || "this day"}.`) : "No past classes found."} />
+                text={when === "upcoming" ? (showAll ? "No upcoming classes scheduled." : `No classes scheduled for ${selectedDay?.day || selectedDate || "this day"}.`) : "No past classes found."} />
             ) : (
               <div className="lms-live-upcoming-list">
                 {upcomingRows.map((cls) => <ClassCard key={cls.id} cls={cls} allowJoin={allowJoin} />)}
