@@ -60,10 +60,12 @@ export default function ExamTaker({ exam, onDone }) {
   if (!data) return <div className="p-4"><i className="fas fa-circle-notch fa-spin" /> Starting exam...</div>;
 
   if (result?.ok) {
-    const pct = data.exam.total_marks ? Math.round((100 * result.marks) / data.exam.total_marks) : 0;
+    const passMarks = Number(data.exam.pass_marks ?? (Number(data.exam.total_marks || 0) * 0.5));
+    const passed = Number(result.marks) >= passMarks;
     return (
       <div className="card mx-auto" style={{ maxWidth: 520 }}><div className="card-body text-center py-5">
-        <i className={`fas ${pct >= 50 ? "fa-circle-check text-success" : "fa-circle-info text-warning"} fa-3x mb-3`} />
+        <i className={`fas ${passed ? "fa-circle-check text-success" : "fa-circle-info text-warning"} fa-3x mb-3`} />
+        <div className={`fw-semibold mb-2 ${passed ? "text-success" : "text-warning"}`}>{passed ? "Exam passed" : "Pass mark not reached"}</div>
         <h4 className="fw-bold">{data.exam.title}</h4>
         <div className="display-6 fw-bold my-3">{result.marks} / {data.exam.total_marks}</div>
         <div className="mb-1">{result.correct} of {result.questions} answers correct</div>
