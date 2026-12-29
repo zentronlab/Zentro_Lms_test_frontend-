@@ -95,9 +95,9 @@ export default function BottomDock({ menu, current, onLogout }) {
               <>
                 <div className="app-dock-pop-title">{group.title}</div>
                 {group.items.map((it) => (
-                  <a key={it.id} className={`app-dock-pop-item${isOn(group, it) ? " active" : ""}`} role="menuitem" onClick={() => go(it.path)}>
+                  <button type="button" key={it.id} className={`app-dock-pop-item${isOn(group, it) ? " active" : ""}`} role="menuitem" onClick={() => go(it.path)}>
                     <span>{it.title}</span>{isOn(group, it) && <Check size={15} />}
-                  </a>
+                  </button>
                 ))}
               </>
             )}
@@ -116,9 +116,9 @@ export default function BottomDock({ menu, current, onLogout }) {
                       {expanded && (
                         <div className="app-dock-more-grid">
                           {g.items.map((it) => (
-                            <a key={it.id} className={`app-dock-pop-item${isOn(g, it) ? " active" : ""}`} role="menuitem" onClick={() => go(it.path)}>
+                            <button type="button" key={it.id} className={`app-dock-pop-item${isOn(g, it) ? " active" : ""}`} role="menuitem" onClick={() => go(it.path)}>
                               <span>{it.title}</span>{isOn(g, it) && <Check size={14} />}
-                            </a>
+                            </button>
                           ))}
                         </div>
                       )}
@@ -129,9 +129,9 @@ export default function BottomDock({ menu, current, onLogout }) {
                 <AccentSwatches />
                 <div className="app-dock-pop-title">Display</div>
                 <div className="app-dock-pop-grid">
-                  <a className="app-dock-pop-tile" onClick={() => { theme.toggleTheme(); close(); }}><SunMoon size={18} /><span>Theme</span></a>
-                  <a className="app-dock-pop-tile" onClick={() => { theme.toggleDensity(); close(); }}><SlidersHorizontal size={18} /><span>Density</span></a>
-                  <a className="app-dock-pop-tile text-danger" onClick={() => { close(); onLogout(); }}><LogOut size={18} /><span>Sign out</span></a>
+                  <button type="button" className="app-dock-pop-tile" onClick={() => { theme.toggleTheme(); close(); }}><SunMoon size={18} /><span>Theme</span></button>
+                  <button type="button" className="app-dock-pop-tile" onClick={() => { theme.toggleDensity(); close(); }}><SlidersHorizontal size={18} /><span>Density</span></button>
+                  <button type="button" className="app-dock-pop-tile text-danger" onClick={() => { close(); onLogout(); }}><LogOut size={18} /><span>Sign out</span></button>
                 </div>
               </>
             )}
